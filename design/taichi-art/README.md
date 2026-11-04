@@ -18,4 +18,4 @@ for icon in trana koi skoldpadda; do
 done
 ```
 
-`skoldpadda.png` has a faint haze around the shell (nearly transparent pixels), which shows as a pale box behind the turtle on a card. The app's copy was cleaned on 2026-11-04: every pixel with alpha ≤ 100 that's more than 3 px from a line with alpha > 100 was cleared. Do the same after a new export. Each drawing's placement on the pass cards is set in `app/style.css` (`--nx`, `--ny`, `--rx`, `--ny-card`; README → Design).
+`skoldpadda.png` has a faint haze around the shell (nearly transparent pixels), which shows as a pale box behind the turtle on a card. The app's copy was cleaned on 2026-11-04: every pixel with alpha ≤ 100 that's more than 3 px from a line with alpha > 100 was cleared. Do the same after a new export. Each drawing's box on the pass cards is set in `app/style.css` (`--x1`, `--y0`, `--y1`, `--k`; README → Design).

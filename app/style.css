@@ -288,52 +288,39 @@ main:focus-visible { outline: none; }
 .news-card .banner-close { color: var(--muted); }
 .news-card .banner-close:hover { color: var(--ink); }
 /* Pass cards: the whole card opens the pass. Every card in a list is as tall as the
-   tallest (rows of 1fr). The cards of a list share their columns (subgrid): the text
-   column is as wide as the longest text in the list (at most 64%), and the drawing starts
-   right after it – the same spot on every card, close to short texts (Tai Chi) and clear
-   of long ones (Kung Fu). Phones without subgrid size each card on its own. */
-.pass-list { display: grid; grid-template-columns: fit-content(64%) 1fr; grid-auto-rows: 1fr; gap: var(--gap) 0; }
-.pass-list > li, .pass-card { grid-column: 1 / -1; display: grid; grid-template-columns: inherit; grid-template-columns: subgrid; }
-.pass-list > li { margin: 0; overflow: hidden; transition: border-color 200ms ease; }
+   tallest (rows of 1fr). */
+.pass-list { display: grid; grid-auto-rows: 1fr; gap: var(--gap); }
+.pass-list > li { position: relative; display: grid; margin: 0; overflow: hidden; transition: border-color 200ms ease; }
 .pass-list > li:hover { border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
-.pass-card { align-items: center; min-height: 6rem; padding: var(--sp-5); }
+.pass-card { display: flex; align-items: center; min-height: 6rem; padding: var(--sp-5); }
 .pass-card:has(.pass-art) { min-height: 9.5rem; }
 .pass-card:focus-visible { outline-offset: -4px; border-radius: var(--r-card); } /* inside: the card clips the drawing, and would clip the ring */
-.pass-text { grid-column: 1; position: relative; z-index: 1; display: flex; flex-direction: column; }
+.pass-text { position: relative; z-index: 1; display: flex; flex-direction: column; }
 .pass-card .name { font-size: 1.5rem; line-height: 1.15; }
 .pass-card .sub { margin-top: var(--sp-1); font-size: 0.9375rem; line-height: 1.35; color: var(--muted); text-wrap: pretty; }
-/* the drawing's cell reaches the card's top, right and bottom edges, which clip it */
-.pass-art-cell { grid-column: 2; align-self: stretch; position: relative; margin: calc(var(--sp-5) * -1) calc(var(--sp-5) * -1) calc(var(--sp-5) * -1) 0; }
-/* Placed by the tip of its nose or beak, not by its square: each animal says where that
-   point is in its 512 px canvas (--nx, --ny) and how far right it reaches (--rx); the tip
-   lands just after the text, --ny-card down the card. All six face left, towards the text.
-   Its size (--w) fills the space from there to a little past the right edge, so the body
-   bleeds off – at least 15rem (it always bleeds on a phone), at most 18rem (the card's
-   height can't take more). With room to spare it's centred in it instead. */
+/* The drawing: a quiet touch in the background on the right, placed the same way on every
+   card whatever the text (which may lie on top of it). Each animal gives the box its ink
+   fills in its 512 px canvas – right edge --x1, top --y0, bottom --y1 – and
+   --k = 512 / √(ink width × height), which gives every animal the same area on screen
+   (--s × --s): the wide turtle doesn't outweigh the tall crane. Its right edge lands --bleed
+   past the card's, and it stands on the bottom edge, a little through it; a tall one stops
+   with its head --inset from the top instead (and more of its feet go). */
 .pass-art {
-  --w: clamp(15rem, (100% + var(--sp-3)) * 512 / (var(--rx) - var(--nx)), 18rem);
-  position: absolute; top: var(--ny-card, 50%); width: var(--w); aspect-ratio: 1;
-  left: max(var(--sp-3), (100% - var(--w) * (var(--rx) - var(--nx)) / 512) / 2);
-  translate: calc(var(--nx) / -512 * 100%) calc(var(--ny) / -512 * 100%);
-  background: color-mix(in srgb, var(--emblem) 55%, transparent); pointer-events: none;
+  --s: clamp(10rem, 46vw, 13rem); --bleed: 1.25rem; --inset: var(--sp-3);
+  --w: calc(var(--s) * var(--k));
+  position: absolute; width: var(--w); aspect-ratio: 1;
+  left: calc(100% + var(--bleed) - var(--w) * var(--x1) / 512);
+  top: calc(max(var(--inset), 100% + 0.5rem - var(--w) * (var(--y1) - var(--y0)) / 512) - var(--w) * var(--y0) / 512);
+  background: color-mix(in srgb, var(--emblem) 15%, transparent); pointer-events: none; /* just there */
   -webkit-mask: var(--pass-art) center / contain no-repeat;
   mask: var(--pass-art) center / contain no-repeat;
 }
-.pass-art.pass-emblem-apa { --nx: 97; --ny: 222; --rx: 485; --ny-card: 42%; }
-.pass-art.pass-emblem-tiger { --nx: 60; --ny: 300; --rx: 493; --ny-card: 56%; }
-.pass-art.pass-emblem-bjorn { --nx: 44; --ny: 290; --rx: 473; --ny-card: 55%; }
-/* the crane and the koi hold their heads high */
-.pass-art.pass-emblem-trana { --nx: 58; --ny: 98; --rx: 489; --ny-card: 26%; }
-.pass-art.pass-emblem-koi { --nx: 28; --ny: 108; --rx: 486; --ny-card: 28%; } /* from its whiskers' tip */
-.pass-art.pass-emblem-skoldpadda { --nx: 25; --ny: 262; --rx: 495; --ny-card: 56%; }
-/* phones: long subtitles wrap at 10.5rem (still two lines), leaving the drawing more room */
-@media (max-width: 520px) {
-  .pass-text { max-width: 10.5rem; }
-}
-/* narrow phones: the text may take more of the card (two lines, not three) */
-@media (max-width: 359px) {
-  .pass-list { grid-template-columns: fit-content(76%) 1fr; }
-}
+.pass-art.pass-emblem-apa { --x1: 484; --y0: 46; --y1: 473; --k: 1.162; }
+.pass-art.pass-emblem-tiger { --x1: 493; --y0: 103; --y1: 399; --k: 1.388; }
+.pass-art.pass-emblem-bjorn { --x1: 473; --y0: 135; --y1: 405; --k: 1.499; }
+.pass-art.pass-emblem-trana { --x1: 489; --y0: 43; --y1: 482; --k: 1.177; }
+.pass-art.pass-emblem-koi { --x1: 485; --y0: 53; --y1: 469; --k: 1.173; }
+.pass-art.pass-emblem-skoldpadda { --x1: 494; --y0: 164; --y1: 378; --k: 1.613; }
 .pass-emblem {
   flex: none; display: block; width: 64px; height: 64px; background: var(--ink);
   -webkit-mask: var(--pass-art) center / contain no-repeat;

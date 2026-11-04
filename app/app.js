@@ -314,12 +314,12 @@ const passEmblem = (p) => PASS_EMBLEMS.includes(p.emblem)
   ? `<span class="pass-emblem pass-emblem-${p.emblem}" aria-hidden="true"></span>`
   : "";
 // A pass's card: the whole card opens the pass (its page has the one Starta button).
-// The animal drawing starts right after the text and bleeds off the right edge.
+// The animal drawing sits quietly behind, on the right, bleeding off the edge.
 const passItems = (list) => `<ul class="list pass-list">${list
   .map(
     (p) => `<li><a class="pass-card" href="#/pass/${p.id}">
       <span class="pass-text"><span class="name">${esc(p.title)}</span><span class="sub">${esc(passSub(p))}</span></span>
-      ${PASS_EMBLEMS.includes(p.emblem) ? `<span class="pass-art-cell" aria-hidden="true"><span class="pass-art pass-emblem-${p.emblem}"></span></span>` : ""}</a></li>`
+      ${PASS_EMBLEMS.includes(p.emblem) ? `<span class="pass-art pass-emblem-${p.emblem}" aria-hidden="true"></span>` : ""}</a></li>`
   )
   .join("")}</ul>`;
 
