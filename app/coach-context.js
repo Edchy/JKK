@@ -15,12 +15,13 @@ export function passContext(pass, list) {
 // Every time the exercise changes: everything the coach needs to guide it.
 export function exerciseContext(pass, list, i) {
   const ex = list[i];
-  const steps = ex.steps?.length ? ex.steps.map((s) => `${s.title}: ${s.text}`) : ex.text || [];
+  const steps = ex.steps?.length ? ex.steps.map((s) => (s.title ? `${s.title}: ${s.text}` : s.text)) : ex.text || [];
   return [
     `[Appen] Eleven är nu på övning ${i + 1} av ${list.length} i ${pass.title}: ${ex.name}${ex.subtitle ? ` (${ex.subtitle})` : ""}.`,
     // counted here – the model got "how many are left" wrong when it had to work it out
     i === list.length - 1 ? "Det är passets sista övning." : `Övningar kvar efter den här: ${list.length - 1 - i}.`,
     ex.dose && `Mängd: ${ex.dose}.`,
+    ex.how && `Så här i det här passet: ${ex.how.join(" ")}`,
     ex.focus && `Fokus: ${ex.focus}`,
     steps.length && `Instruktioner:\n${numbered(steps)}`,
     ...(ex.variations || []).map((v) => `${v.label}: ${v.text}`),

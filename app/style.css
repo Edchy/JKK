@@ -1,11 +1,16 @@
 /* =========================================================
-   Kung Fu Fitness – Shaolin identity.
+   Järna Kung Fu – Shaolin identity.
    Warm paper, dark gray ink, and the approved tiger logo.
-   Fraunces (soft) + DM Sans · Phosphor Regular icons
+   Alegreya + Alegreya Sans · Phosphor Regular icons
    ========================================================= */
 
-@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-full-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+/* Alegreya was drawn from broad-pen writing, so it sits with the ink drawings; Alegreya
+   Sans shares its rhythm. Its lowercase is short, so size-adjust scales it 9% to read at
+   the size the text sizes below were set for (measured against DM Sans, the earlier face). */
+@font-face { font-family: "Alegreya"; src: url("fonts/alegreya-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; size-adjust: 109%; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; size-adjust: 109%; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); font-weight: 600 700; font-display: swap; size-adjust: 109%; }
 
 :root {
   --bg: #f3efe6;           /* warm paper */
@@ -29,9 +34,8 @@
   --raised: var(--bg);         /* the chosen option on a switcher's track */
   --field: var(--paper);       /* text fields, the little key icons in the install guide */
 
-  --display: "Fraunces", Georgia, serif;
-  --body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --glyph: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --display: "Alegreya", Georgia, serif;
+  --body: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --display-size: 2.75rem;
   --name-size: 1.3125rem;
@@ -63,7 +67,6 @@
   --i-download: url("icons/ui/regular/download-simple.svg");
   --i-info: url("icons/ui/regular/info.svg");
   --i-x: url("icons/ui/regular/x.svg");
-  --i-book: url("icons/ui/regular/book-open.svg");
   --i-house: url("icons/ui/regular/house.svg");
   --i-list: url("icons/ui/regular/list-checks.svg");
   --i-sound: url("icons/ui/regular/speaker-high.svg");
@@ -72,7 +75,6 @@
   --i-repeat: url("icons/ui/regular/arrow-counter-clockwise.svg");
   --i-pause: url("icons/ui/regular/pause.svg");
   --i-waveform: url("icons/ui/regular/waveform.svg");
-  --i-gear: url("icons/ui/regular/gear-six.svg");
   --i-taichi: url("icons/ui/regular/person-simple-tai-chi.svg");
   --i-share: url("icons/ui/regular/export.svg");
   --i-dots-v: url("icons/ui/regular/dots-three-vertical.svg");
@@ -80,12 +82,12 @@
   --i-add: url("icons/ui/regular/plus-square.svg");
   --i-phone: url("icons/ui/regular/device-mobile.svg");
   --i-music: url("icons/ui/regular/music-notes.svg"); /* drawn in Phosphor's style */
-  /* bottom tab bar: solid icons from the Noun Project (icons/ui/nav/) */
-  --i-nav-hem: url("icons/ui/nav/hem.svg");
-  --i-nav-pass: url("icons/ui/nav/pass.svg");
-  --i-nav-ovningar: url("icons/ui/nav/ovningar.svg");
-  --i-nav-ordbok: url("icons/ui/nav/ordbok.svg");
-  --i-nav-info: url("icons/ui/nav/info.svg"); /* Hem's "Innan du börjar" row, same family as the tab bar */
+  /* Generated flowing line art; alpha masks keep the theme's text colour. */
+  --i-nav-hem: url("icons/ui/line/hem.png");
+  --i-nav-pass: url("icons/ui/line/pass.png");
+  --i-nav-ovningar: url("icons/ui/line/ovningar.png");
+  --i-nav-installningar: url("icons/ui/line/installningar.png"); /* drawn in code: design/line-icons/installningar.py */
+  --i-nav-info: url("icons/ui/line/info.png"); /* "Innan du börjar", the same family as the tab bar */
 }
 
 /* Siden: the colours of Ming-era silk coats (Inställningar → Utseende).
@@ -188,10 +190,9 @@ main:focus-visible { outline: none; }
 
 .art { mix-blend-mode: multiply; }
 
-/* Fraunces, soft */
-.page-title, .row .name, .pager .n, .principle > h3, .variation .label, .sheet-head h2, .glossary dt {
-  font-family: var(--display); font-weight: 600; letter-spacing: -0.02em;
-  font-variation-settings: "SOFT" 100, "WONK" 0;
+/* Alegreya: titles and names */
+.page-title, .row .name, .style-card .name, .pass-card .name, .pager .n, .principle > h3, .variation .label, .sheet-head h2, .glossary dt {
+  font-family: var(--display); font-weight: 600; letter-spacing: -0.01em;
 }
 
 /* ---------- Icons ---------- */
@@ -207,10 +208,8 @@ main:focus-visible { outline: none; }
 .i-download { --icon: var(--i-download); }
 .i-info { --icon: var(--i-info); }
 .i-x { --icon: var(--i-x); }
-.i-book-open { --icon: var(--i-book); }
 .i-house { --icon: var(--i-house); }
 .i-list { --icon: var(--i-list); }
-.i-gear { --icon: var(--i-gear); }
 .i-taichi { --icon: var(--i-taichi); }
 .i-share { --icon: var(--i-share); }
 .i-dots-v { --icon: var(--i-dots-v); }
@@ -227,7 +226,7 @@ main:focus-visible { outline: none; }
 .i-nav-hem { --icon: var(--i-nav-hem); }
 .i-nav-pass { --icon: var(--i-nav-pass); }
 .i-nav-ovningar { --icon: var(--i-nav-ovningar); }
-.i-nav-ordbok { --icon: var(--i-nav-ordbok); }
+.i-nav-installningar { --icon: var(--i-nav-installningar); }
 .i-nav-info { --icon: var(--i-nav-info); }
 
 /* ---------- Page heading ---------- */
@@ -241,16 +240,113 @@ main:focus-visible { outline: none; }
 .home-logo { display: block; width: min(100%, 22rem); height: auto; margin: 0 auto; border-radius: var(--r-card); }
 
 /* ---------- Hem: an overview ---------- */
-/* logo centred, cog top right: the empty first column balances the cog's */
-.home-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: var(--sp-4); padding: var(--sp-3) 0 var(--sp-6); }
-.home-brand { grid-column: 2; }
+.home-top { display: flex; justify-content: center; padding: var(--sp-3) 0 var(--sp-6); }
 .home-brand .home-logo { width: 8.5rem; margin: 0; border-radius: 0; }
-.home-top .icon-btn { grid-column: 3; justify-self: end; background: transparent; color: var(--muted); }
-.home-top .icon-btn:hover { background: var(--surface); color: var(--ink); }
-.list + .section-title { margin-top: var(--sp-6); }
-.pass-item { display: flex; align-items: center; }
-.pass-item .row { flex: 1; min-width: 0; }
-.pass-item .btn { margin-right: var(--sp-4); flex: none; }
+.list + .section-title, .style-cards + .section-title, .week-card + .section-title { margin-top: var(--sp-6); }
+/* Din vecka: a dot per pass towards the week's goal, and the last pass to run again */
+.week-card {
+  display: block; padding: var(--sp-5);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
+}
+.week-count { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); font-family: var(--display); font-size: 1.125rem; line-height: 1.3; }
+.week-dots { display: flex; gap: 6px; }
+.week-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--accent); }
+.week-dot.done { background: var(--accent); }
+.week-last { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-4); }
+.week-last p, .week-note { font-size: 0.875rem; color: var(--muted); }
+.week-last .btn { flex: none; }
+.week-note { margin-top: var(--sp-2); max-width: 28rem; }
+/* Dagens tanke: one line (advice from "Innan du börjar" or a quote) – no card, a big ” above */
+.tip { margin: 0; }
+.tip blockquote { margin: 0; }
+.tip blockquote::before {
+  content: "\201D"; display: block; height: 0.5em; margin-bottom: var(--sp-2);
+  font-family: var(--display); font-size: 3.5rem; line-height: 1; color: var(--accent);
+}
+.tip p { font-family: var(--display); font-size: 1.375rem; line-height: 1.35; max-width: 26rem; text-wrap: pretty; }
+.tip figcaption { margin-top: var(--sp-3); font-size: 0.875rem; color: var(--muted); }
+.tip figcaption a { text-decoration: underline; text-underline-offset: 2px; }
+.tip figcaption a:hover { color: var(--ink); }
+/* Kung Fu and Tai Chi side by side, each opening its own page of passes */
+.style-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.style-card {
+  display: flex; flex-direction: column; justify-content: flex-end; min-height: 7rem; padding: var(--sp-5);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
+  transition: border-color 200ms ease;
+}
+.style-card:hover { border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+.style-card .name { font-size: 1.5rem; line-height: 1.15; }
+.style-card .sub { margin-top: 2px; font-size: 0.875rem; color: var(--muted); }
+.style-switch { margin-top: var(--sp-4); margin-bottom: var(--sp-1); }
+/* "Nytt i appen" (index.json → news), until it's closed */
+.news-card {
+  position: relative; margin-bottom: var(--sp-6); padding: var(--sp-5); padding-right: calc(var(--sp-5) + 36px);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
+}
+.news-title { font-family: var(--display); font-size: var(--name-size); line-height: 1.2; }
+.news-card p { margin-top: var(--sp-1); color: var(--muted); }
+.news-card .banner-close { color: var(--muted); }
+.news-card .banner-close:hover { color: var(--ink); }
+/* Pass cards: the whole card opens the pass. Every card in a list is as tall as the
+   tallest (rows of 1fr). The cards of a list share their columns (subgrid): the text
+   column is as wide as the longest text in the list (at most 64%), and the drawing starts
+   right after it – the same spot on every card, close to short texts (Tai Chi) and clear
+   of long ones (Kung Fu). Phones without subgrid size each card on its own. */
+.pass-list { display: grid; grid-template-columns: fit-content(64%) 1fr; grid-auto-rows: 1fr; gap: var(--gap) 0; }
+.pass-list > li, .pass-card { grid-column: 1 / -1; display: grid; grid-template-columns: inherit; grid-template-columns: subgrid; }
+.pass-list > li { margin: 0; overflow: hidden; transition: border-color 200ms ease; }
+.pass-list > li:hover { border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+.pass-card { align-items: center; min-height: 6rem; padding: var(--sp-5); }
+.pass-card:has(.pass-art) { min-height: 9.5rem; }
+.pass-card:focus-visible { outline-offset: -4px; border-radius: var(--r-card); } /* inside: the card clips the drawing, and would clip the ring */
+.pass-text { grid-column: 1; position: relative; z-index: 1; display: flex; flex-direction: column; }
+.pass-card .name { font-size: 1.5rem; line-height: 1.15; }
+.pass-card .sub { margin-top: var(--sp-1); font-size: 0.9375rem; line-height: 1.35; color: var(--muted); text-wrap: pretty; }
+/* the drawing's cell reaches the card's top, right and bottom edges, which clip it */
+.pass-art-cell { grid-column: 2; align-self: stretch; position: relative; margin: calc(var(--sp-5) * -1) calc(var(--sp-5) * -1) calc(var(--sp-5) * -1) 0; }
+/* Placed by the tip of its nose or beak, not by its square: each animal says where that
+   point is in its 512 px canvas (--nx, --ny) and how far right it reaches (--rx); the tip
+   lands just after the text, --ny-card down the card. All six face left, towards the text.
+   Its size (--w) fills the space from there to a little past the right edge, so the body
+   bleeds off – at least 15rem (it always bleeds on a phone), at most 18rem (the card's
+   height can't take more). With room to spare it's centred in it instead. */
+.pass-art {
+  --w: clamp(15rem, (100% + var(--sp-3)) * 512 / (var(--rx) - var(--nx)), 18rem);
+  position: absolute; top: var(--ny-card, 50%); width: var(--w); aspect-ratio: 1;
+  left: max(var(--sp-3), (100% - var(--w) * (var(--rx) - var(--nx)) / 512) / 2);
+  translate: calc(var(--nx) / -512 * 100%) calc(var(--ny) / -512 * 100%);
+  background: color-mix(in srgb, var(--emblem) 55%, transparent); pointer-events: none;
+  -webkit-mask: var(--pass-art) center / contain no-repeat;
+  mask: var(--pass-art) center / contain no-repeat;
+}
+.pass-art.pass-emblem-apa { --nx: 97; --ny: 222; --rx: 485; --ny-card: 42%; }
+.pass-art.pass-emblem-tiger { --nx: 60; --ny: 300; --rx: 493; --ny-card: 56%; }
+.pass-art.pass-emblem-bjorn { --nx: 44; --ny: 290; --rx: 473; --ny-card: 55%; }
+/* the crane and the koi hold their heads high */
+.pass-art.pass-emblem-trana { --nx: 58; --ny: 98; --rx: 489; --ny-card: 26%; }
+.pass-art.pass-emblem-koi { --nx: 28; --ny: 108; --rx: 486; --ny-card: 28%; } /* from its whiskers' tip */
+.pass-art.pass-emblem-skoldpadda { --nx: 25; --ny: 262; --rx: 495; --ny-card: 56%; }
+/* phones: long subtitles wrap at 10.5rem (still two lines), leaving the drawing more room */
+@media (max-width: 520px) {
+  .pass-text { max-width: 10.5rem; }
+}
+/* narrow phones: the text may take more of the card (two lines, not three) */
+@media (max-width: 359px) {
+  .pass-list { grid-template-columns: fit-content(76%) 1fr; }
+}
+.pass-emblem {
+  flex: none; display: block; width: 64px; height: 64px; background: var(--ink);
+  -webkit-mask: var(--pass-art) center / contain no-repeat;
+  mask: var(--pass-art) center / contain no-repeat;
+}
+.pass-emblem-apa { --pass-art: url("icons/workouts/apa.png"); }
+.pass-emblem-tiger { --pass-art: url("icons/workouts/tiger.png"); }
+.pass-emblem-bjorn { --pass-art: url("icons/workouts/bjorn.png"); }
+.pass-emblem-trana { --pass-art: url("icons/workouts/trana.png"); }
+.pass-emblem-koi { --pass-art: url("icons/workouts/koi.png"); }
+.pass-emblem-skoldpadda { --pass-art: url("icons/workouts/skoldpadda.png"); }
+.pass-title { display: flex; align-items: center; gap: var(--sp-4); }
+.pass-title .pass-emblem { width: 96px; height: 96px; }
 .row-icon {
   flex: none; display: grid; place-items: center; width: 44px; height: 44px;
   border-radius: 50%; background: var(--bg); color: var(--emblem);
@@ -259,7 +355,6 @@ main:focus-visible { outline: none; }
 
 /* ---------- Övningar + Inställningar ---------- */
 .chips + .chips { margin-top: calc(var(--sp-5) * -1 + var(--sp-2)); }
-.chip-glyph { font-family: var(--glyph); margin-right: 0.35em; }
 .empty { color: var(--muted); padding: var(--sp-5) 0; }
 .settings-group + .settings-group { margin-top: var(--sp-6); }
 .settings-group .lead { margin-top: 0; }
@@ -269,6 +364,7 @@ main:focus-visible { outline: none; }
 .settings-card { padding: var(--sp-4) var(--sp-5) var(--sp-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
 .settings-card p { color: var(--muted); }
 .settings-card .sheet-link { margin-top: var(--sp-3); }
+.app-version { margin-top: var(--sp-3); font-size: 0.8125rem; }
 .tester-note { margin-top: var(--sp-6); font-size: 0.8125rem; color: var(--muted); }
 .tester-note a { text-decoration: underline; text-underline-offset: 2px; }
 .tester-note summary { cursor: pointer; width: fit-content; }
@@ -293,6 +389,12 @@ main:focus-visible { outline: none; }
 }
 .banner-close:hover { color: var(--on-chrome); }
 .install-now { margin-top: var(--sp-5); }
+/* opened inside Messenger & co: nothing below works until they switch browser */
+.install-inapp {
+  margin-top: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-card);
+  background: var(--surface); border: 2px solid var(--accent); color: var(--ink);
+}
+.install-inapp strong { font-weight: 600; }
 .install-tabs { margin-bottom: var(--sp-5); }
 .install-tabs button[aria-selected="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow) 12%, transparent); }
 .install-steps strong { font-weight: 600; }
@@ -302,6 +404,20 @@ main:focus-visible { outline: none; }
 }
 .key-icon .i { width: 18px; height: 18px; }
 .install-shot { display: block; width: min(100%, 16rem); margin-top: var(--sp-3); border-radius: var(--r-card); border: 1px solid var(--line); }
+/* the guide's clip: a phone screen, so phone-like corners; a play button only while paused */
+.install-video {
+  position: relative; display: block; width: min(100%, 15rem); margin: 0 auto var(--sp-5); padding: 0;
+  border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--field); cursor: pointer;
+}
+.install-video video { display: block; width: 100%; height: auto; }
+.install-video-play {
+  position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--accent); color: var(--on-accent);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--shadow) 30%, transparent);
+  opacity: 0; transition: opacity 0.2s;
+}
+.install-video-play .i { width: 28px; height: 28px; margin-left: 3px; /* a triangle looks centred a bit right */ }
+.install-video.paused .install-video-play { opacity: 1; }
 .tester-form { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); }
 .tester-form input {
   flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--sp-4); border: 1px solid var(--line);
@@ -310,6 +426,10 @@ main:focus-visible { outline: none; }
 .eyebrow { font-size: 0.875rem; font-weight: 600; color: var(--muted); margin-bottom: var(--sp-3); }
 .page-title { font-size: var(--display-size); line-height: 1.05; }
 .lead { margin-top: var(--sp-3); color: var(--muted); max-width: 28rem; }
+.lead + .lead { margin-top: var(--sp-2); }
+/* what a pass says about doing this exercise ("Börja långsamt … i set 1"), under the amount */
+.dose-how { margin-top: var(--sp-3); max-width: 28rem; }
+.dose-how p + p, .run-how p + p { margin-top: var(--sp-2); }
 .meta { margin-top: var(--sp-5); font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; }
 .meta > span { display: inline-flex; align-items: center; gap: 6px; }
 .meta > span + span::before { content: "·"; margin: 0 0.6em; color: var(--faint); }
@@ -319,7 +439,15 @@ main:focus-visible { outline: none; }
 
 /* ---------- Card lists ---------- */
 .list { list-style: none; margin: 0; padding: 0; }
+/* two lists in a row are two groups: Pass's passes, then "Innan du börjar" */
+.list + .list { margin-top: var(--sp-5); }
 .list > li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); margin-bottom: var(--gap); }
+/* an exercise in no pass: an open, dashed card – outside the set – plus a badge */
+.list > li.no-pass { background: transparent; border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+.badge {
+  display: inline-block; margin-top: var(--sp-2); padding: 2px 10px; border-radius: var(--r-pill);
+  border: 1px solid var(--line); background: var(--field); color: var(--muted); font-size: 0.75rem; font-weight: 600;
+}
 .row { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); min-height: 80px; }
 .row .name { font-size: var(--name-size); line-height: 1.15; }
 .row .sub { margin-top: 2px; font-size: 0.875rem; color: var(--muted); }
@@ -404,12 +532,21 @@ main:focus-visible { outline: none; }
 /* ---------- Innan du börjar ---------- */
 .principle + .principle { margin-top: var(--sp-6); }
 .principle > h3 { font-size: 1.5rem; margin-bottom: var(--sp-4); }
+.principle > .lead { margin: calc(var(--sp-2) * -1) 0 var(--sp-4); }
+/* tips, not steps in an order: one card per section, no numbers, a hairline between points */
+.points { list-style: none; margin: 0; padding: 0 var(--sp-5); background: var(--surface); border-radius: var(--r-card); }
+.points li { padding: var(--sp-4) 0; }
+.points li + li { border-top: 1px solid var(--line); }
+.points h4 { margin: 0 0 var(--sp-1); font-size: var(--body-size); font-weight: 600; }
+.animal-point { display: flex; align-items: center; gap: var(--sp-4); }
+.animal-point .pass-emblem { width: 56px; height: 56px; }
+.animal-point h4 { font-family: var(--display); font-size: var(--name-size); line-height: 1.2; margin-bottom: 2px; }
+.animal-point p { color: var(--muted); }
 
 /* ---------- Ordbok ---------- */
 .glossary { margin: 0; }
 .glossary .term { background: var(--surface); border-radius: var(--r-card); padding: var(--sp-4) var(--sp-5); margin-bottom: var(--gap); }
 .glossary dt { font-size: var(--name-size); line-height: 1.2; }
-.glossary .native { font-family: var(--glyph); font-weight: 400; font-size: 0.8em; color: var(--muted); margin-left: 0.3em; }
 .glossary dd { margin: var(--sp-1) 0 0; color: var(--muted); }
 
 /* ---------- Single-term sheet ---------- */
@@ -435,7 +572,6 @@ html:has(.sheet[open]) { overflow: hidden; }
   flex: none; display: grid; place-items: center; width: 44px; height: 44px;
   border: 0; border-radius: var(--r-pill); background: var(--bg); cursor: pointer;
 }
-.sheet .native { font-family: var(--glyph); font-size: 1.5rem; color: var(--muted); margin-bottom: var(--sp-2); }
 .sheet-link {
   display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-5);
   min-height: 44px; padding: 0 var(--sp-5) 0 var(--sp-4); border-radius: var(--r-pill);
@@ -476,6 +612,8 @@ button.sheet-link { border: 0; cursor: pointer; color: var(--ink); }
   transition: background 200ms ease, color 200ms ease;
 }
 .tab .i { width: 22px; height: 22px; }
+/* "Inställningar" only just fits a quarter of a 320 px phone */
+@media (max-width: 359px) { .tab { font-size: 0.625rem; } }
 .tab:hover { color: var(--on-chrome); }
 .tab[aria-current="page"] { background: var(--chrome-active); color: var(--on-chrome-active); }
 
@@ -583,10 +721,9 @@ body.in-session main { padding-top: calc(var(--sp-4) + env(safe-area-inset-top))
 .run-figure { margin: 0; padding: var(--sp-4); background: var(--paper); border-radius: var(--r-big); }
 .run-figure img { display: block; width: 100%; height: auto; max-height: 38vh; object-fit: contain; }
 .run-figure + .run-figure { margin-top: var(--gap); }
-.run-novideo { display: grid; place-items: center; gap: var(--sp-2); min-height: 22vh; color: var(--muted); font-size: 0.875rem; }
-.run-novideo .i { width: 40px; height: 40px; }
 .run-name { margin-top: var(--sp-5); font-size: 2rem; line-height: 1.05; }
 .run-dose { margin-top: var(--sp-2); color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.run-how { margin-top: var(--sp-2); max-width: 32rem; }
 
 .run-lines { margin-top: var(--sp-5); }
 .run-lines li { transition: opacity 250ms ease, transform 250ms ease; }

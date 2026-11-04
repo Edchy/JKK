@@ -1,8 +1,11 @@
-// Kung Fu Fitness – tiny hash-routed PWA. Content lives in content/*.json.
+// Järna Kung Fu – tiny hash-routed PWA. Content lives in content/*.json.
 //
 // Routes:
-//   #/                       home: passes + ways into the rest
-//   #/ovningar               the whole library, filtered by tag
+//   #/                       home: an overview, with shortcuts into the tabs
+//   #/pass                   the chosen style's passes, its intro and "Innan du börjar"
+//   #/kungfu, #/taichi       choose that style and show #/pass (Hem's cards, old links)
+//   #/info                   "Innan du börjar", under Pass
+//   #/ovningar               the chosen style's library, filtered by tag
 //   #/ovningar/<exercise>    exercise, prev/next within the filtered library
 //   #/pass/<pass>            a ready-made session
 //   #/pass/<pass>/<exercise> exercise, prev/next within that pass
@@ -10,7 +13,7 @@
 
 import { createSpeaker } from "./voice.js";
 import { createMusic } from "./music.js";
-import { exerciseLines, cueLines, finished } from "./speech.js";
+import { exerciseLines, cueLines, finished, passExercises } from "./speech.js";
 import { createLiveCoach, TEXT_ONLY } from "./live-coach.js";
 import { exerciseContext, openingNote, resumeNote, pauseNote, unpauseNote, repeatNote, finishNote, asToolResult } from "./coach-context.js";
 
@@ -20,10 +23,17 @@ let site;
 let glossary = [];
 const exercises = new Map();
 const passes = new Map();
+const styles = new Map();   // Kung Fu, Tai Chi: every pass and exercise belongs to one
+const inPass = new Set();   // exercises in at least one pass (warm-ups count); the rest get a badge
 const tagNames = new Map();
-// The animals (Apa, Björn, Tiger) are hidden for now: their data stays in
-// index.json and on each exercise, but the app doesn't show or filter by them.
-const libFilter = { tag: "" };   // the Övningar page's filter
+// The animals (Apa, Tiger, Björn): "Innan du börjar" explains them (Kung Fu) and
+// each Kung Fu pass shows its one (emblem); exercises keep theirs in the data,
+// but the app doesn't filter by them.
+// The chosen style. Pass and Övningar share it, so the two tabs never disagree
+// about where you are; it follows whatever pass or exercise you open.
+let currentStyle = "";
+const STYLE_KEY = "jkk-style";   // ...remembered on the phone
+const libFilter = { tag: "" };   // the Övningar page's type filter
 
 // ---------- data ----------
 async function getJSON(url) {
@@ -43,10 +53,21 @@ async function loadSite() {
   site = index;
   lib.exercises.forEach((e) => exercises.set(e.id, e));
   site.passes.forEach((p) => passes.set(p.id, p));
+  site.styles.forEach((s) => styles.set(s.id, s));
+  site.passes.forEach((p) => passList(p).forEach((ex) => inPass.add(ex.id)));
   site.tags.forEach((t) => tagNames.set(t.id, t.name));
+  let saved = null;
+  try { saved = localStorage.getItem(STYLE_KEY); } catch {}
+  currentStyle = styles.has(saved) ? saved : site.styles[0].id;
+  markNewsRead();
 }
 const imgSrc = (ex, n) => `img/${ex.id}-${n}.webp`;
-const passList = (p) => p.exercises.map((id) => exercises.get(id)).filter(Boolean);
+// warm-up first, each exercise carrying the amount this pass sets (speech.js)
+const passList = (p) => passExercises(p, site.styles, (id) => exercises.get(id));
+const stylePasses = (s) => site.passes.filter((p) => p.style === s.id);
+const styleExercises = (s) => [...exercises.values()].filter((e) => e.style === s.id);
+// "Tai Chi · Pass 1": both styles have a Pass 1
+const passLabel = (p) => [styles.get(p.style)?.name, p.title].filter(Boolean).join(" · ");
 
 // ---------- helpers ----------
 const esc = (s = "") =>
@@ -71,6 +92,18 @@ function glossifier() {
 }
 const ic = (name) => `<span class="i i-${name}" aria-hidden="true"></span>`;
 const arrow = `<span class="arrow">${ic("arrow-right")}</span>`;
+// the "Utforska" rows on Hem and on each style's page: [href, icon, name, sub]
+const navRows = (rows) => `<ul class="list">${rows
+  .map(
+    ([href, icon, name, sub]) => `<li><a class="row" href="${href}">
+      <span class="row-icon">${ic(icon)}</span>
+      <div><div class="name">${esc(name)}</div><div class="sub">${esc(sub)}</div></div>
+      ${arrow}</a></li>`
+  )
+  .join("")}</ul>`;
+// "Innan du börjar" is the same for both styles; it's on both style pages, where a
+// student goes before starting a pass
+const infoRow = ["#/info", "nav-info", "Innan du börjar", "Läs det här först"];
 
 function meta(ex) {
   const parts = [
@@ -80,104 +113,271 @@ function meta(ex) {
   return parts.length ? `<p class="meta">${parts.map((p) => `<span>${p}</span>`).join("")}</p>` : "";
 }
 
+const NO_PASS = `<span class="badge">Inte i något pass</span>`;
+
 function thumb(ex) {
   if (ex.images) return `<span class="thumb-frame"><img class="thumb art" src="${imgSrc(ex, 1)}" alt="" loading="lazy"></span>`;
-  return `<span class="thumb-video">${ic("play")}</span>`;
+  return `<span class="thumb-video">${ex.video ? ic("play") : ""}</span>`;
 }
 
-function exerciseRows(list, base, numbered) {
+// from: where the numbering starts; dose: false when the amount is said once above the list
+// start: on a pass page, a row starts the pass's session at that exercise (the real
+// pass, which counts in Din vecka), instead of opening a page to read
+function exerciseRows(list, base, numbered, { from = 0, dose = true, start = "" } = {}) {
   return `<ul class="list">${list
     .map(
-      (ex, i) => `<li><a class="row" href="${base}/${ex.id}">
-        ${numbered ? `<span class="num">${i + 1}</span>` : ""}
+      (ex, i) => `<li${inPass.has(ex.id) ? "" : ` class="no-pass"`}><a class="row" ${
+        start ? `href="#/kor/${start}/${from + i}" data-start="${start}" data-at="${from + i}"` : `href="${base}/${ex.id}"`
+      }>
+        ${numbered ? `<span class="num">${from + i + 1}</span>` : ""}
         ${thumb(ex)}
         <div><div class="name">${esc(ex.name)}</div>
-          <div class="sub">${esc([ex.subtitle, ex.dose, ex.images ? "" : "Video"].filter(Boolean).join(" · "))}</div></div>
-        ${arrow}</a></li>`
+          <div class="sub">${esc([ex.subtitle, dose && ex.dose, !ex.images && ex.video ? "Video" : ""].filter(Boolean).join(" · "))}</div>
+          ${inPass.has(ex.id) ? "" : NO_PASS}</div>
+        ${start ? `<span class="arrow">${ic("play")}</span>` : arrow}</a></li>`
     )
     .join("")}</ul>`;
 }
 
 function setPage({ title }) {
-  document.title = title ? `${title} · Kung Fu Fitness` : "Kung Fu Fitness";
+  document.title = title ? `${title} · Järna Kung Fu` : "Järna Kung Fu";
 }
 
 // ---------- views ----------
-// An overview: the passes first (that's what most visits are for), then the
-// ways into everything else. Settings sit behind the cog, out of the tab bar.
+// "Nytt i appen" (index.json → news): the newest entry, on Hem until it's closed
+// or its "until" date has passed. Closing it is remembered on the phone.
+const NEWS_KEY = "jkk-news";
+// A phone opening the app for the first time has nothing to catch up on, so it starts
+// with the current news already read. No service worker in charge yet = the app has
+// never been opened in this browser (an app saved to the iPhone home screen counts as new).
+const FIRST_VISIT = "serviceWorker" in navigator && !navigator.serviceWorker.controller;
+function markNewsRead() {
+  if (FIRST_VISIT && site.news?.[0]) try { localStorage.setItem(NEWS_KEY, site.news[0].id); } catch {}
+}
+function newsCard() {
+  const n = site.news?.[0];
+  if (!n || (n.until && new Date().toISOString().slice(0, 10) > n.until)) return "";
+  try { if (localStorage.getItem(NEWS_KEY) === n.id) return ""; } catch {}
+  return `<section class="news-card" aria-label="Nytt i appen">
+      <h2 class="news-title">${esc(n.title)}</h2>
+      <p>${esc(n.text)}</p>
+      <button class="banner-close" data-news-close="${esc(n.id)}" aria-label="Stäng">${ic("x")}</button>
+    </section>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-news-close]");
+  if (!b) return;
+  try { localStorage.setItem(NEWS_KEY, b.dataset.newsClose); } catch {}
+  b.closest(".news-card").remove();
+});
+
+// ---------- Din vecka: the passes done this week, kept only on this phone ----------
+// A pass counts when the student reaches its end (finish()) having had every exercise on
+// screen: fewer reps is fine, skipping exercises isn't. The goal is the student's own
+// (Inställningar → Pass per vecka, 1–7), else the instructor's "börja med att göra 3 pass
+// i veckan" (index.json → week.goal).
+const LOG_KEY = "jkk-log";
+const GOAL_KEY = "jkk-goal";
+function weekGoal() {
+  let n = 0;
+  try { n = Number(localStorage.getItem(GOAL_KEY)); } catch {}
+  return n >= 1 && n <= 7 ? n : site.week?.goal || 3;
+}
+function readLog() {
+  try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch { return []; }
+}
+function logPass(p) {
+  const log = readLog();
+  const last = log.at(-1);
+  // going back from "Bra jobbat!" and finishing again isn't a second pass
+  if (last?.pass === p.id && Date.now() - new Date(last.at) < 15 * 60e3) return;
+  log.push({ pass: p.id, at: new Date().toISOString() });
+  try { localStorage.setItem(LOG_KEY, JSON.stringify(log.slice(-100))); } catch {} // months of training
+}
+const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+// a Swedish week starts on Monday
+const weekStart = () => { const d = midnight(new Date()); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
+const DAY_NAMES = ["söndags", "måndags", "tisdags", "onsdags", "torsdags", "fredags", "lördags"];
+// "i dag", "i går", "i tisdags", then a date
+function whenText(at) {
+  const d = new Date(at);
+  const ago = Math.round((midnight(new Date()) - midnight(d)) / 864e5); // round: DST days are 23 or 25 h
+  if (ago === 0) return "i dag";
+  if (ago === 1) return "i går";
+  if (ago < 7) return `i ${DAY_NAMES[d.getDay()]}`;
+  return `den ${d.toLocaleDateString("sv-SE", { day: "numeric", month: "long" })}`;
+}
+function weekCard() {
+  const goal = weekGoal();
+  const log = readLog().filter((e) => passes.has(e.pass)); // a removed pass doesn't count
+  const done = log.filter((e) => new Date(e.at) >= weekStart()).length;
+  const last = log.at(-1);
+  const p = last && passes.get(last.pass);
+  const dots = Array.from({ length: Math.max(goal, done) }, (_, k) => `<span class="week-dot${k < done ? " done" : ""}"></span>`).join("");
+  return `<h2 class="section-title">Din vecka</h2>
+    <section class="week-card" aria-label="Din vecka">
+      <p class="week-count"><span class="week-dots" aria-hidden="true">${dots}</span>
+        ${done < goal ? `${done} av ${goal} pass` : `${done} pass`} den här veckan</p>
+      ${
+        p
+          ? `<div class="week-last"><p>Senast: ${esc(passLabel(p))}, ${whenText(last.at)}</p>
+              <button class="btn" data-start="${p.id}">${ic("play")}Kör igen</button></div>`
+          : `<p class="week-note">Börja med att göra ${goal} pass i veckan och utvärdera efter.</p>`
+      }
+    </section>`;
+}
+
+// Dagens tanke: one line a day from index.json → tips, in turn: the instructor's own
+// sentences from "Innan du börjar", and quotes ("by" names who said it)
+function tipCard() {
+  const tips = site.tips?.lines || [];
+  if (!tips.length) return "";
+  const n = LIVE ? (testTip ??= nextTestTip()) : Math.round(midnight(new Date()) / 864e5);
+  const t = tips[n % tips.length];
+  // a quote, not a card: the instructor's lines lead to the rest of the advice
+  return `<h2 class="section-title">Dagens tanke</h2>
+    <figure class="tip">
+      <blockquote><p>${esc(t.text)}</p></blockquote>
+      <figcaption>— ${t.by ? esc(t.by) : `<a href="#/info">Innan du börjar</a>`}</figcaption>
+    </figure>`;
+}
+// Test phones and localhost: the next line every time the app starts (a refresh), so
+// all of them can be seen one after another; it stays put while you move around
+let testTip;
+function nextTestTip() {
+  let n = 0;
+  try {
+    const last = localStorage.getItem("jkk-tip-test");
+    n = last === null ? 0 : Number(last) + 1 || 0;
+    localStorage.setItem("jkk-tip-test", n);
+  } catch {}
+  return n;
+}
+
+// The front page: how your week is going, the two styles (shortcuts into the Pass
+// tab), and one piece of advice. Everything else has its own tab.
 function homeView() {
   setPage({});
   view.innerHTML = `
     <div class="home-top">
-      <h1 class="home-brand"><img class="home-logo" src="img/jarna-round-logo.svg" width="800" height="800" alt="${esc(site.school)} – ${esc(site.program)}" fetchpriority="high"></h1>
-      <a class="icon-btn" href="#/installningar" aria-label="Inställningar">${ic("gear")}</a>
+      <h1 class="home-brand"><img class="home-logo" src="img/jarna-round-logo.svg" width="800" height="800" alt="${esc(site.program)}" fetchpriority="high"></h1>
     </div>
     ${installBanner()}
+    ${newsCard()}
+    ${weekCard()}
 
     <h2 class="section-title">Träna</h2>
-    <ul class="list">
-      ${site.passes
+    <div class="style-cards">
+      ${site.styles
         .map(
-          (p) => `<li class="pass-item">
-            <a class="row" href="#/pass/${p.id}">
-              <div><div class="name">${esc(p.title)}</div>
-                <div class="sub">${passList(p).length} övningar</div></div></a>
-            <button class="btn" data-start="${p.id}">${ic("play")}Starta</button>
-          </li>`
+          // a shortcut: chooses the style and opens the Pass tab (route())
+          (s) => `<a class="style-card" href="#/${s.id}">
+            <span class="name">${esc(s.name)}</span>
+            <span class="sub">${stylePasses(s).length} pass</span></a>`
         )
         .join("")}
-    </ul>
+    </div>
 
-    <h2 class="section-title">Utforska</h2>
-    <ul class="list">
-      ${[
-        ["#/ovningar", "nav-ovningar", "Övningar", `${exercises.size} övningar`],
-        ["#/ordbok", "nav-ordbok", "Ordbok", `${glossary.length} ord`],
-        ["#/info", "nav-info", "Innan du börjar", "Läs det här först"],
-      ]
-        .map(
-          ([href, icon, name, sub]) => `<li><a class="row" href="${href}">
-            <span class="row-icon">${ic(icon)}</span>
-            <div><div class="name">${esc(name)}</div><div class="sub">${esc(sub)}</div></div>
-            ${arrow}</a></li>`
-        )
-        .join("")}
-    </ul>
+    ${tipCard()}
     <p class="home-note">${esc(site.members.text)} <a href="${esc(site.members.link.url)}" target="_blank" rel="noopener">${esc(site.members.link.text)}</a></p>`;
   wireInstallBanner();
 }
 
-// ---------- Övningar: the whole library, filtered by type ----------
-const libList = () => [...exercises.values()].filter((e) => !libFilter.tag || e.tags.includes(libFilter.tag));
+// ---------- Kung Fu | Tai Chi: the choice the Pass and Övningar tabs share ----------
+function setStyle(id) {
+  if (id !== currentStyle) libFilter.tag = ""; // the other style has other types
+  currentStyle = id;
+  try { localStorage.setItem(STYLE_KEY, id); } catch {}
+}
+const styleSwitch = () => `<div class="segmented style-switch" role="radiogroup" aria-label="Stil">
+    ${site.styles.map((s) => `<button role="radio" data-style="${s.id}" aria-checked="${s.id === currentStyle}">${esc(s.name)}</button>`).join("")}
+  </div>`;
+// render: redraws the page for the new style; focus stays on the switch
+function wireStyleSwitch(render) {
+  view.querySelectorAll("[data-style]").forEach((b) =>
+    b.addEventListener("click", () => {
+      setStyle(b.dataset.style);
+      render();
+      view.querySelector(`[data-style="${b.dataset.style}"]`)?.focus();
+    })
+  );
+}
+
+// ---------- Pass: the chosen style's passes ----------
+// Its intro (Kung Fu: how to choose an animal), its passes and "Innan du börjar".
+// a pass's line under its name: what it trains (Apa 1: "Smidighet, …"), or its size
+const passSub = (p) => p.subtitle || `${passList(p).length} övningar`;
+// Decorative artwork: the adjacent workout name supplies the accessible label.
+// Alpha masks let the approved ink drawings follow every theme, including Wudang.
+const PASS_EMBLEMS = ["apa", "tiger", "bjorn", "trana", "koi", "skoldpadda"];
+const passEmblem = (p) => PASS_EMBLEMS.includes(p.emblem)
+  ? `<span class="pass-emblem pass-emblem-${p.emblem}" aria-hidden="true"></span>`
+  : "";
+// A pass's card: the whole card opens the pass (its page has the one Starta button).
+// The animal drawing starts right after the text and bleeds off the right edge.
+const passItems = (list) => `<ul class="list pass-list">${list
+  .map(
+    (p) => `<li><a class="pass-card" href="#/pass/${p.id}">
+      <span class="pass-text"><span class="name">${esc(p.title)}</span><span class="sub">${esc(passSub(p))}</span></span>
+      ${PASS_EMBLEMS.includes(p.emblem) ? `<span class="pass-art-cell" aria-hidden="true"><span class="pass-art pass-emblem-${p.emblem}"></span></span>` : ""}</a></li>`
+  )
+  .join("")}</ul>`;
+
+function passesView() {
+  setPage({ title: "Pass" });
+  const s = styles.get(currentStyle);
+  const list = stylePasses(s);
+  view.innerHTML = `
+    <div class="page-head">
+      <h1 class="page-title">Pass</h1>
+      ${styleSwitch()}
+      ${(s.intro || [`${list.length} färdiga pass. Gör övningarna i ordning.`]).map((t) => `<p class="lead">${esc(t)}</p>`).join("")}
+    </div>
+    ${passItems(list)}
+    ${navRows([infoRow])}`;
+  wireStyleSwitch(passesView);
+}
+
+// ---------- Övningar: one style's library, filtered by type ----------
+const libList = () =>
+  [...exercises.values()].filter((e) => e.style === currentStyle && (!libFilter.tag || e.tags.includes(libFilter.tag)));
 
 function libraryView() {
   setPage({ title: "Övningar" });
-  const used = site.tags.filter((t) => [...exercises.values()].some((e) => e.tags.includes(t.id)));
   view.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">Övningar</h1>
+      ${styleSwitch()}
       <p class="lead" id="lib-lead"></p>
     </div>
-    <div class="chips" role="group" aria-label="Typ">
-      ${used.map((t) => `<button class="chip" data-tag="${t.id}">${esc(t.name)}</button>`).join("")}
-    </div>
+    <div class="chips" role="group" aria-label="Typ" id="lib-chips"></div>
     <div id="ex-list"></div>`;
   const render = () => {
+    const all = styleExercises(styles.get(currentStyle));
     const list = libList();
+    // only the types this style's exercises use
+    const used = site.tags.filter((t) => all.some((e) => e.tags.includes(t.id)));
+    view.querySelector("#lib-chips").innerHTML = used
+      .map((t) => `<button class="chip" data-tag="${t.id}" aria-pressed="${t.id === libFilter.tag}">${esc(t.name)}</button>`)
+      .join("");
     view.querySelector("#lib-lead").textContent = libFilter.tag
-      ? `${list.length} av ${exercises.size} övningar.`
-      : `${exercises.size} övningar. Filtrera på typ.`;
+      ? `${list.length} av ${all.length} övningar.`
+      : `${all.length} övningar. Filtrera på typ.`;
     view.querySelector("#ex-list").innerHTML = exerciseRows(list, "#/ovningar", false);
-    view.querySelectorAll("[data-tag]").forEach((c) => c.setAttribute("aria-pressed", c.dataset.tag === libFilter.tag));
+    view.querySelectorAll("[data-style]").forEach((b) => b.setAttribute("aria-checked", b.dataset.style === currentStyle));
   };
   // a type chip toggles: tap the active one again to show all types
-  view.querySelectorAll("[data-tag]").forEach((c) =>
-    c.addEventListener("click", () => { libFilter.tag = libFilter.tag === c.dataset.tag ? "" : c.dataset.tag; render(); })
-  );
+  view.querySelector("#lib-chips").addEventListener("click", (e) => {
+    const c = e.target.closest("[data-tag]");
+    if (!c) return;
+    libFilter.tag = libFilter.tag === c.dataset.tag ? "" : c.dataset.tag;
+    render();
+  });
+  wireStyleSwitch(render);
   render();
 }
 
-// ---------- Inställningar (behind the cog on Hem) ----------
+// ---------- Inställningar (its own tab) ----------
 // Utseende: Papper (the default), Siden, Lotus or Wudang (dark). The colours are in style.css
 // (:root[data-theme="…"]); index.html applies a saved choice before the first paint
 // (add a new theme's id to its list too).
@@ -216,6 +416,16 @@ document.addEventListener("click", (e) => {
   if (b && b.dataset.themeChoice !== theme()) setTheme(b.dataset.themeChoice);
 });
 syncThemeColor();
+// Pass per vecka: the weekly goal, 1–7 passes, saved on the phone; the instructor's number until the student picks one
+const goalChoice = () => `<div class="segmented goal-choice" role="radiogroup" aria-label="Pass per vecka">${[1, 2, 3, 4, 5, 6, 7]
+  .map((n) => `<button role="radio" data-goal="${n}" aria-checked="${n === weekGoal()}">${n}</button>`)
+  .join("")}</div>`;
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-goal]");
+  if (!b) return;
+  try { localStorage.setItem(GOAL_KEY, b.dataset.goal); } catch {}
+  document.querySelectorAll("[data-goal]").forEach((x) => x.setAttribute("aria-checked", x === b));
+});
 // "Fel eller förslag?": opens the student's mail app with the address and a
 // short template filled in (index.json → feedback)
 function feedbackRow() {
@@ -228,11 +438,12 @@ function feedbackRow() {
 const pageHead = (title, up, label) =>
   `<div class="page-head with-close"><h1 class="page-title">${esc(title)}</h1>
     <a class="icon-btn" href="${up}" aria-label="${esc(label)}">${ic("x")}</a></div>`;
+// a tab of its own, so no close button
 function settingsView() {
   setPage({ title: "Inställningar" });
   const sound = voiceChoice(site.passes.some(passMusic));
   view.innerHTML = `
-    ${pageHead("Inställningar", "#/", "Stäng inställningar")}
+    <div class="page-head"><h1 class="page-title">Inställningar</h1></div>
     ${
       sound
         ? `<section class="settings-group">
@@ -244,6 +455,19 @@ function settingsView() {
     <section class="settings-group">
       <h2 class="section-title">Utseende</h2>
       ${themeChoice()}
+    </section>
+    <section class="settings-group">
+      <h2 class="section-title">Pass per vecka</h2>
+      ${goalChoice()}
+      <p class="mode-hint">Börja med ${site.week?.goal || 3} och utvärdera efter.</p>
+    </section>
+    <section class="settings-group">
+      <h2 class="section-title">Uppdateringar</h2>
+      <div class="settings-card">
+        <p data-update-status>Appen uppdaterar sig själv när du öppnar den med internet.</p>
+        <button class="sheet-link" data-check-update>${ic("repeat")}Sök efter uppdatering</button>
+        <p class="app-version" data-version></p>
+      </div>
     </section>
     ${
       LIVE && prefs.liveOk
@@ -271,6 +495,7 @@ function settingsView() {
             <form class="tester-form"><input name="code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Testkod">
               <button class="btn">Spara</button></form></details>`
     }`;
+  showVersion();
   view.querySelector(".tester-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const code = e.target.code.value.trim();
@@ -283,50 +508,25 @@ function settingsView() {
 function passView(p) {
   setPage({ back: "#/pass", title: p.title });
   const list = passList(p);
+  const base = `#/pass/${p.id}`;
+  // the style's shared warm-up gets its own heading; its amount is on each exercise in the session
+  const w = styles.get(p.style)?.warmup;
+  const warm = list.filter((ex) => ex.warmup);
+  const rows = warm.length
+    ? `<h2 class="section-title">${esc(w.title)}</h2>
+      ${exerciseRows(warm, base, true, { dose: false, start: p.id })}
+      <h2 class="section-title">${esc(p.title)}</h2>
+      ${exerciseRows(list.slice(warm.length), base, true, { from: warm.length, start: p.id })}`
+    : exerciseRows(list, base, true, { start: p.id });
   view.innerHTML = `
     <div class="page-head">
-      <div class="eyebrow">Färdigt pass</div>
-      <h1 class="page-title">${esc(p.title)}</h1>
-      <p class="lead">${list.length} övningar. Gör dem i ordning.</p>
+      <div class="eyebrow">${esc([styles.get(p.style)?.name, "Färdigt pass"].filter(Boolean).join(" · "))}</div>
+      <h1 class="page-title pass-title">${passEmblem(p)}${esc(p.title)}</h1>
+      <p class="lead">${esc([p.subtitle, `${list.length} övningar. Gör dem i ordning.`].filter(Boolean).join(". "))}</p>
       <button class="btn start-btn" data-start="${p.id}">${ic("play")}Starta pass</button>
       ${voiceChoice(passMusic(p))}
     </div>
-    ${exerciseRows(list, `#/pass/${p.id}`, true)}`;
-}
-
-// ---------- Tab pages: Pass, Ordbok, Info ----------
-function passesView() {
-  setPage({ title: "Pass" });
-  view.innerHTML = `
-    <div class="page-head">
-      <h1 class="page-title">Färdiga pass</h1>
-      <p class="lead">Hela träningspass. Gör övningarna i ordning.</p>
-    </div>
-    <ul class="list">
-      ${site.passes
-        .map(
-          (p) => `<li><a class="row" href="#/pass/${p.id}">
-            <div><div class="name">${esc(p.title)}</div>
-            <div class="sub">${passList(p).length} övningar</div></div>
-            ${arrow}</a></li>`
-        )
-        .join("")}
-    </ul>`;
-}
-
-function ordbokView() {
-  setPage({ title: "Ordbok" });
-  view.innerHTML = `
-    <div class="page-head">
-      <h1 class="page-title">Ordbok</h1>
-      <p class="lead">Ord som dyker upp i övningarna.</p>
-    </div>
-    <dl class="glossary">${glossary
-      .map(
-        (t) => `<div class="term"><dt>${esc(t.term)}${t.native ? ` <span class="native" lang="zh">${esc(t.native)}</span>` : ""}</dt>
-          <dd>${esc(t.text)}</dd></div>`
-      )
-      .join("")}</dl>`;
+    ${rows}`;
 }
 
 // {days} and {contact} in the privacy texts
@@ -354,22 +554,28 @@ function privacyView() {
 function infoView() {
   setPage({ title: "Innan du börjar" });
   view.innerHTML = `
-    <div class="page-head">
-      <h1 class="page-title">Innan du börjar</h1>
-    </div>
+    ${pageHead("Innan du börjar", "#/pass", "Tillbaka till pass")}
     ${site.principles
+      .filter(mine)
       .map(
-        (p) => `<section class="principle"><h3>${esc(p.title)}</h3><ol class="instructions">${p.steps
-          .map((st) =>
-            typeof st === "string"
-              ? `<li><div><p>${esc(st)}</p></div></li>`
-              : `<li><div><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div></li>`
-          )
-          .join("")}</ol></section>`
+        (p) => `<section class="principle"><h3>${esc(p.title)}</h3>
+          ${p.lead ? `<p class="lead">${esc(p.lead)}</p>` : ""}
+          <ul class="points">${p.animals ? animalPoints() : ""}${(p.steps || [])
+            .filter(mine)
+            .map((st) => `<li><h4>${esc(st.title)}</h4><p>${esc(st.text)}</p></li>`)
+            .join("")}</ul></section>`
       )
       .join("")}
 `;
 }
+// a section or point with a style shows only for that style (Kung Fu's animals, its sets and tempo)
+const mine = (x) => !x.style || x.style === currentStyle;
+// what each animal trains (index.json → animals), not the passes by name, so it
+// stays true when Apa 2 and the rest arrive
+const animalPoints = () =>
+  site.animals
+    .map((a) => `<li class="animal-point">${passEmblem({ emblem: a.id })}<div><h4>${esc(a.name)}</h4><p>${esc(a.description)}</p></div></li>`)
+    .join("");
 
 // withdraw consent: the next live session asks again
 document.addEventListener("click", (e) => {
@@ -399,10 +605,7 @@ const SHEETS = {
   },
   term: {
     title: () => currentTerm.term,
-    body: () => `
-      ${currentTerm.native ? `<p class="native" lang="zh">${esc(currentTerm.native)}</p>` : ""}
-      <p>${esc(currentTerm.text)}</p>
-      <a class="sheet-link" href="#/ordbok">${ic("book-open")}Hela ordboken</a>`,
+    body: () => `<p>${esc(currentTerm.text)}</p>`,
   },
 };
 
@@ -470,11 +673,12 @@ function exerciseView(ex, ctx) {
     : "";
 
   // Instructions are always an ordered list. Step-by-step exercises number
-  // by the picture numbers printed in the illustration ("3–4").
+  // by the picture numbers printed in the illustration ("3–4"); steps
+  // without picture numbers count 1, 2, 3. A step's title is optional.
   const g = glossifier();
   const instructions = steps.length
     ? `<ol class="instructions">${steps
-        .map((s) => `<li data-n="${bildNum(s.bild)}"><div><h3>${esc(s.title)}</h3><p>${g(s.text)}</p></div></li>`)
+        .map((s) => `<li${s.bild ? ` data-n="${bildNum(s.bild)}"` : ""}><div>${s.title ? `<h3>${esc(s.title)}</h3>` : ""}<p>${g(s.text)}</p></div></li>`)
         .join("")}</ol>`
     : `<ol class="instructions">${(ex.text || []).map((t) => `<li><div><p>${g(t)}</p></div></li>`).join("")}</ol>`;
   const notes = steps.length && ex.text ? `<div class="notes">${paras(ex.text, g)}</div>` : "";
@@ -484,7 +688,9 @@ function exerciseView(ex, ctx) {
       <div class="eyebrow">${esc(ctx.label)}${ctx.numbered ? ` · ${i + 1} av ${ctx.list.length}` : ""}</div>
       <h1 class="page-title">${esc(ex.name)}</h1>
       ${ex.subtitle ? `<p class="lead">${esc(ex.subtitle)}</p>` : ""}
+      ${inPass.has(ex.id) ? "" : NO_PASS}
       ${meta(ex)}
+      ${ex.how ? `<div class="dose-how">${paras(ex.how, g)}</div>` : ""}
       ${videoBlock(ex)}
     </div>
 
@@ -497,13 +703,7 @@ function exerciseView(ex, ctx) {
       ${notes}
     </section>
 
-    ${
-      ex.variations?.length
-        ? `<section class="section"><h2 class="section-title">Anpassa</h2>${ex.variations
-            .map((v) => `<div class="variation"><span class="label">${esc(v.label)}</span><p>${g(v.text)}</p></div>`)
-            .join("")}</section>`
-        : ""
-    }
+    ${adaptBlock(ex, g)}
 
     <nav class="pager" aria-label="Övningar">
       ${prev ? `<a class="prev" href="${ctx.base}/${prev.id}"><span class="k">${ic("arrow-left")}Föregående</span><span class="n">${esc(prev.name)}</span></a>` : ""}
@@ -512,6 +712,14 @@ function exerciseView(ex, ctx) {
 
   wireVideos();
 }
+
+// "Anpassa": easier or harder ways to do an exercise; text runs through fmt (glossary words or plain)
+const adaptBlock = (ex, fmt) =>
+  ex.variations?.length
+    ? `<section class="section"><h2 class="section-title">Anpassa</h2>${ex.variations
+        .map((v) => `<div class="variation"><span class="label">${esc(v.label)}</span><p>${fmt(v.text)}</p></div>`)
+        .join("")}</section>`
+    : "";
 
 const bildNum = (f) => (f.length > 1 ? `${f[0]}–${f[f.length - 1]}` : `${f[0]}`);
 
@@ -546,14 +754,17 @@ function wireVideos() {
 }
 
 // ---------- Installera appen ----------
-// Off until the app has its own domain: a saved app stays tied to the address it was
-// saved from, so everyone who installs on workers.dev would have to remove it and add it
-// again after the move. The guide still opens at #/installera for review.
-const INSTALL_OPEN = false;
+// The Hem banner and the Inställningar row. A saved app stays tied to the address it was
+// saved from, so workers.dev is the app's address for good: moving would mean everyone
+// removes the app and adds it again. false hides both; the guide still opens at #/installera.
+const INSTALL_OPEN = true;
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 // phones and tablets – where "add to home screen" means something
 const isMobile = () => isIOS() || /android/i.test(navigator.userAgent) || matchMedia("(pointer: coarse)").matches;
+// Messenger, Instagram, Facebook… open links in their own built-in browser, which can't
+// save to the home screen. ("; wv)" is any Android app's built-in browser.)
+const inAppBrowser = () => /FBAN|FBAV|FB_IAB|Instagram|Snapchat|TikTok|musical_ly|LinkedInApp|Line\/|; wv\)/i.test(navigator.userAgent);
 let installTab = null; // "ios" | "android" – starts as the visitor's own platform
 
 // **bold** and {icon} in the guide's texts (everything else is escaped)
@@ -567,10 +778,12 @@ function installView() {
   setPage({ title: g.title });
   installTab ??= isIOS() ? "ios" : "android";
   const steps = g[installTab];
+  const clip = g.video?.[installTab];
   view.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(g.title)}</h1>
       <p class="lead">${esc(standalone() ? g.installed : g.lead)}</p>
+      ${!standalone() && inAppBrowser() ? `<p class="install-inapp">${rich(g.inApp[isIOS() ? "ios" : "android"])}</p>` : ""}
       <div id="install"></div>
     </div>
     <div class="segmented install-tabs" role="tablist" aria-label="Telefon">
@@ -578,6 +791,12 @@ function installView() {
         .map(([id, label]) => `<button role="tab" data-install-tab="${id}" aria-selected="${id === installTab}" aria-checked="${id === installTab}">${esc(label)}</button>`)
         .join("")}
     </div>
+    ${clip
+      ? `<button class="install-video" aria-label="${esc(clip.label)}">
+          <video src="img/${esc(clip.file)}" poster="img/${esc(clip.poster)}" width="584" height="1264" muted loop playsinline preload="metadata"></video>
+          <span class="install-video-play" aria-hidden="true">${ic("play")}</span>
+        </button>`
+      : ""}
     <ol class="instructions install-steps">${steps
       .map(
         (st) => `<li><div>
@@ -589,7 +808,22 @@ function installView() {
   view.querySelectorAll("[data-install-tab]").forEach((b) =>
     b.addEventListener("click", () => { installTab = b.dataset.installTab; installView(); })
   );
+  installVideo(view.querySelector(".install-video"));
   renderInstallHint();
+}
+
+// The guide's clip loops on its own, silently. Tap to pause or play. It waits with a
+// play button when the student asked for less motion, or when the phone won't
+// autoplay (an iPhone in Low Power Mode).
+function installVideo(box) {
+  if (!box) return;
+  const video = box.querySelector("video");
+  const show = () => box.classList.toggle("paused", video.paused);
+  video.addEventListener("play", show);
+  video.addEventListener("pause", show);
+  box.addEventListener("click", () => (video.paused ? video.play().catch(() => {}) : video.pause()));
+  show();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(show);
 }
 
 // The banner on Hem: shown in a phone's browser until the app is installed (or dismissed).
@@ -969,7 +1203,8 @@ function sessionView(p, i) {
   i = Math.min(Math.max(0, i), list.length - 1);
   const first = !run || run.pass !== p;
   if (run) clearTimeout(run.cueTimer);
-  run = { pass: p, list, i, paused: false, lines: [], line: 0, first: first && i === 0, cues: [], cue: 0, cueTimer: 0 };
+  const seen = first ? new Set() : run.seen; // the exercises this session has shown
+  run = { pass: p, list, i, paused: false, lines: [], line: 0, first: first && i === 0, cues: [], cue: 0, cueTimer: 0, seen };
   setPage({ title: `${p.title} · ${list[i].name}` });
   document.body.classList.add("in-session");
 
@@ -990,10 +1225,10 @@ function renderStep() {
   const { pass: p, list, i } = run;
   const ex = list[i];
   const n = list.length;
-  const steps = ex.steps?.length ? ex.steps.map((s) => `<h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>`) : (ex.text || []).map((t) => `<p>${esc(t)}</p>`);
+  const steps = ex.steps?.length ? ex.steps.map((s) => `${s.title ? `<h3>${esc(s.title)}</h3>` : ""}<p>${esc(s.text)}</p>`) : (ex.text || []).map((t) => `<p>${esc(t)}</p>`);
   const figure = ex.images
     ? Array.from({ length: ex.images }, (_, k) => `<figure class="run-figure"><img class="art" src="${imgSrc(ex, k + 1)}" alt="${esc(ex.name)}"></figure>`).join("")
-    : `<figure class="run-figure run-novideo">${ic("play")}<span>Ingen bild – se videon på övningssidan</span></figure>`;
+    : "";
 
   view.innerHTML = `
     <div class="run">
@@ -1006,11 +1241,14 @@ function renderStep() {
       ${figure}
       <h1 class="page-title run-name">${esc(ex.name)}</h1>
       ${ex.dose ? `<p class="run-dose">${ic("clock")}${esc(ex.dose)}</p>` : ""}
+      ${ex.how ? `<div class="run-how">${paras(ex.how)}</div>` : ""}
+      ${videoBlock(ex)}
       <p class="run-say" aria-live="polite" ${liveLine && mode() === "live" ? "" : "hidden"}>${esc(liveLine)}</p>
       ${TEXT_ONLY && mode() === "live" ? `<form class="run-type"><input placeholder="Skriv till coachen (test)…" autocomplete="off"><button class="btn">Skicka</button></form>` : ""}
       <ol class="instructions run-lines">${steps
-        .map((h, k) => `<li data-li="${k}"${ex.steps?.[k] ? ` data-n="${bildNum(ex.steps[k].bild)}"` : ""}><div>${h}</div></li>`)
+        .map((h, k) => `<li data-li="${k}"${ex.steps?.[k]?.bild ? ` data-n="${bildNum(ex.steps[k].bild)}"` : ""}><div>${h}</div></li>`)
         .join("")}</ol>
+      ${adaptBlock(ex, esc)}
     </div>
     <div class="run-live" data-state="${live?.state || ""}" ${mode() === "live" && live ? "" : "hidden"}><span class="dot" aria-hidden="true"></span><span class="t">${esc(LIVE_TEXT[live?.state] || "")}</span></div>
     <div class="run-controls" role="toolbar" aria-label="Styr passet">
@@ -1020,10 +1258,12 @@ function renderStep() {
       <button data-act="pause" aria-label="Pausa rösten" ${mode() === "silent" ? "hidden" : ""}>${ic("pause")}</button>
     </div>`;
 
+  wireVideos();
   run.lines = exerciseLines({ pass: p, coach: site.coach, ex, i, n, first: run.first });
   run.cues = cueLines(ex);
   run.first = false;
 
+  run.seen.add(i); // finish() counts the pass only if every exercise was shown
   syncMusic(); // the first exercise starts the pass's music; later ones resume it after a pause
   if (mode() !== "live") return speak(0);
   if (!live) return startLive();
@@ -1080,10 +1320,16 @@ function finish() {
   speaker.stop();
   music.stop(3000);
   const p = run.pass;
+  const skipped = run.list.length - run.seen.size;
+  if (!skipped) logPass(p); // Din vecka on Hem
   document.body.classList.add("in-session");
   view.innerHTML = `<div class="run-finish">
       <h1 class="page-title">Bra jobbat!</h1>
-      <p class="lead">${esc(p.title)} är klart.</p>
+      <p class="lead">${
+        skipped
+          ? `Du hoppade över ${skipped === 1 ? "en övning" : `${skipped} övningar`}, så passet räknas inte i Din vecka.`
+          : `${esc(p.title)} är klart.`
+      }</p>
       <div class="actions">
         <a class="btn" href="#/">${ic("house")}Hem</a>
         <a class="btn ghost" href="#/pass/${p.id}">Till passet</a>
@@ -1147,8 +1393,10 @@ view.addEventListener("submit", (e) => {
 view.addEventListener("click", (e) => {
   const start = e.target.closest("[data-start]");
   if (start) {
+    e.preventDefault(); // a row is also a link (long-press, new tab), but the tap starts here
     arm();
-    location.hash = `#/kor/${start.dataset.start}`;
+    const at = Number(start.dataset.at) || 0;
+    location.hash = `#/kor/${start.dataset.start}${at ? `/${at}` : ""}`;
     return;
   }
   const b = e.target.closest("[data-act]");
@@ -1179,9 +1427,21 @@ function leaveSession() {
 // ---------- router ----------
 function route() {
   document.querySelectorAll("dialog.sheet[open]").forEach((d) => d.close());
-  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+  let parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
 
-  const tab = { pass: "pass", ovningar: "ovningar", ordbok: "ordbok" }[parts[0]] || "hem";
+  // Hem's style cards (and old links to the style pages): choose the style, then
+  // show it under Pass. Replaced, so Back from Pass goes to Hem, not round again.
+  if (styles.has(parts[0])) {
+    setStyle(parts[0]);
+    history.replaceState(null, "", "#/pass");
+    parts = ["pass"];
+  }
+  // the style follows what you open, so Pass and Övningar show the same one afterwards
+  const opened = parts[0] === "ovningar" ? exercises.get(parts[1]) : ["pass", "kor"].includes(parts[0]) ? passes.get(parts[1]) : null;
+  if (opened) setStyle(opened.style);
+
+  // every page belongs to one tab, whichever way you came
+  const tab = { pass: "pass", info: "pass", ovningar: "ovningar", installningar: "installningar" }[parts[0]] || "hem";
   document.querySelectorAll(".tab").forEach((t) =>
     t.dataset.tab === tab ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current")
   );
@@ -1194,7 +1454,6 @@ function route() {
   leaveSession();
 
   if (parts[0] === "pass" && !parts[1]) passesView();
-  else if (parts[0] === "ordbok") ordbokView();
   else if (parts[0] === "info") infoView();
   else if (parts[0] === "installningar" && parts[1] === "integritet") privacyView();
   else if (parts[0] === "installningar") settingsView();
@@ -1203,22 +1462,29 @@ function route() {
     const ex = exercises.get(parts[1]);
     if (ex) {
       const list = libList();
-      exerciseView(ex, { base: "#/ovningar", back: "#/ovningar", label: "Övningar", list: list.includes(ex) ? list : [...exercises.values()] });
+      exerciseView(ex, { base: "#/ovningar", back: "#/ovningar", label: "Övningar", list: list.includes(ex) ? list : styleExercises(styles.get(ex.style)) });
     } else libraryView();
   }
   else if (parts[0] === "pass" && passes.has(parts[1])) {
     const p = passes.get(parts[1]);
-    const ex = exercises.get(parts[2]);
+    const list = passList(p);
+    // the pass's own copy of the exercise: it carries the amount this pass sets
+    const ex = list.find((e) => e.id === parts[2]);
     if (ex) {
-      exerciseView(ex, { base: `#/pass/${p.id}`, back: `#/pass/${p.id}`, label: p.title, list: passList(p), numbered: true });
+      exerciseView(ex, { base: `#/pass/${p.id}`, back: `#/pass/${p.id}`, label: passLabel(p), list, numbered: true });
     } else passView(p);
-  } else homeView();
+  }
+  else homeView();
 
   scrollTo(0, 0);
   view.focus({ preventScroll: true });
 }
 
 addEventListener("hashchange", route);
+
+// The QR code leads to the guide, so many save the app from there – and an iPhone may
+// then start the saved app on the guide. An installed app starts on Hem.
+if (standalone() && location.hash.startsWith("#/installera")) history.replaceState(null, "", "#/");
 
 
 loadSite()
@@ -1229,6 +1495,58 @@ loadSite()
       <p class="lead">Kontrollera internetanslutningen och försök igen.</p></div>`;
   });
 
-if ("serviceWorker" in navigator) {
-  addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+// ---------- Updates ----------
+// Students never update by hand. A deploy changes sw.js (VERSION); the browser
+// notices, the new service worker caches the new version and takes over
+// (skipWaiting + clients.claim in sw.js), and the page reloads into it at a
+// safe moment: in the background or on Hem, never during a pass.
+let swReg = null;
+let updateReady = false;
+let updateNow = false; // "Sök efter uppdatering" was tapped: reload as soon as it's here
+const onHem = () => !location.hash.replace(/^#\/?/, "");
+function applyUpdate() {
+  if (!updateReady || location.hash.startsWith("#/kor")) return;
+  if (updateNow || document.hidden || onHem()) location.reload();
 }
+
+if ("serviceWorker" in navigator) {
+  // the very first visit also gets a new controller – that's an install, not an update
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
+    updateReady = true;
+    applyUpdate();
+  });
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").then((r) => (swReg = r)).catch(() => {}));
+  // An app on the iPhone home screen is paused and resumed rather than restarted,
+  // so on its own it would rarely look for a new version. Look every time it
+  // comes to the front instead (one small request for sw.js).
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") swReg?.update().catch(() => {});
+    applyUpdate();
+  });
+  addEventListener("hashchange", applyUpdate);
+}
+
+// Inställningar → Uppdateringar: the version (from the cache's name, "jkk-v84")
+// and a manual check, mostly for support ("vilken version står det?")
+async function showVersion() {
+  let n = 0;
+  try { for (const k of await caches.keys()) n = Math.max(n, +(k.match(/^jkk-v(\d+)$/)?.[1] || 0)); } catch {}
+  const el = view.querySelector("[data-version]");
+  if (el && n) el.textContent = `Version ${n}`;
+}
+async function checkForUpdate() {
+  const say = (t) => { const el = view.querySelector("[data-update-status]"); if (el) el.textContent = t; };
+  if (updateReady) return location.reload();
+  if (!swReg) return say("Den här webbläsaren kan inte uppdatera appen.");
+  say("Söker…");
+  try { await swReg.update(); } catch { return say("Kunde inte nå servern. Kontrollera internet och försök igen."); }
+  if (swReg.installing || swReg.waiting) {
+    updateNow = true;
+    say("Hämtar den nya versionen…");
+  } else say("Du har den senaste versionen.");
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-check-update]")) checkForUpdate();
+});

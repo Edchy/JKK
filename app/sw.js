@@ -2,7 +2,7 @@
 // content and images. Afterwards serves from cache and refreshes in the
 // background, so new exercises show up on the next visit.
 // Bump VERSION when app.js / style.css / index.html change.
-const VERSION = "v81";
+const VERSION = "v125";
 const CACHE = `jkk-${VERSION}`;
 // Students have no sound in the first release (VOICE_OPEN / MUSIC_OPEN in app.js), so
 // the ~3 MB of voice clips and music isn't downloaded up front. The test phone still
@@ -10,12 +10,14 @@ const CACHE = `jkk-${VERSION}`;
 const SOUND_CACHE = false;
 // The UI icons are only referenced from style.css (--i-*), so the cache can't
 // discover them: without this list, offline shows only the ones a page
-// happened to load while online (e.g. no cog on Hem).
-const ICONS = ["arrow-counter-clockwise", "arrow-left", "arrow-right", "book-open", "check", "clock", "device-mobile", "dots-three-circle", "dots-three-vertical", "download-simple", "export", "gear-six", "house", "info", "list-checks", "music-notes", "pause", "person-simple-tai-chi", "play", "plus-square", "speaker-high", "speaker-slash", "waveform", "x"];
+// happened to load while online (e.g. no ✕ on a sheet).
+const ICONS = ["arrow-counter-clockwise", "arrow-left", "arrow-right", "check", "clock", "device-mobile", "dots-three-circle", "dots-three-vertical", "download-simple", "export", "house", "info", "list-checks", "music-notes", "pause", "person-simple-tai-chi", "play", "plus-square", "speaker-high", "speaker-slash", "waveform", "x"];
 const SHELL = ["./", "style.css", "app.js", "voice.js", "speech.js", "music.js", "live-coach.js", "coach-context.js", "manifest.webmanifest", "icons/noun-tiger-icon-192.png", "icons/noun-tiger-icon-512.png", "icons/noun-tiger-icon-maskable-512.png", "icons/noun-tiger-apple-touch-icon.png", "icons/noun-tiger-favicon.ico", "icons/noun-tiger-favicon.svg", "img/jarna-round-logo.svg", "img/og-image.png",
-  "fonts/fraunces-latin-full-normal.woff2", "fonts/dm-sans-latin-wght-normal.woff2",
+  "fonts/alegreya-latin-wght-normal.woff2", "fonts/alegreya-sans-latin-400-normal.woff2",
+  "fonts/alegreya-sans-latin-500-normal.woff2", "fonts/alegreya-sans-latin-700-normal.woff2",
   ...ICONS.map((name) => `icons/ui/regular/${name}.svg`),
-  ...["hem", "pass", "ovningar", "ordbok", "info"].map((name) => `icons/ui/nav/${name}.svg`)];
+  ...["apa", "tiger", "bjorn", "trana", "koi", "skoldpadda"].map((name) => `icons/workouts/${name}.png`),
+  ...["hem", "pass", "ovningar", "installningar", "info"].map((name) => `icons/ui/line/${name}.png`)];
 
 // Cloudflare redirects /index.html → /. A response that went through a redirect
 // may not answer a page load (Safari: "Response served by service worker has
@@ -82,6 +84,9 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   // never cache the API: a ticket (/api/token) is single-use and expires
   if (url.pathname.startsWith("/api/")) return;
+  // video (the install guide's clip): Safari asks for it in pieces (Range requests),
+  // which a cached whole file can't answer – and the guide is read online anyway
+  if (url.pathname.endsWith(".mp4")) return;
 
   e.respondWith(
     (async () => {

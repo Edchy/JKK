@@ -20,7 +20,9 @@ if not source.exists():
 root=ET.parse(source).getroot()
 ns='{http://www.w3.org/2000/svg}'
 paths=''.join(f'<path d="{p.attrib["d"]}"/>' for p in root.findall(ns+'path'))
-font=TTFont(ROOT/'app/fonts/dm-sans-latin-wght-normal.woff2')
+# the ring's letters are DM Sans 700, part of the approved logo; fonts/ keeps it
+# here since the app moved to Alegreya
+font=TTFont(HERE/'fonts/dm-sans-latin-wght-normal.woff2')
 if 'fvar' in font:font=instantiateVariableFont(font,{'wght':700},inplace=False)
 glyphs=font.getGlyphSet();cmap=font.getBestCmap();upem=font['head'].unitsPerEm
 
@@ -52,11 +54,12 @@ ring=f'<g fill="{INK}"><circle cx="400" cy="400" r="377" fill="none" stroke="{IN
 logo=svg(ring)
 (HERE/'logo.svg').write_text(logo)
 
-# Straight text as outlines, for the social card. Same fonts and settings as
-# the app's headings (Fraunces 600, soft, -0.02em) and body (DM Sans 400).
-# No kerning: fine at these sizes, checked by eye.
-def face(name,axes):
- f=instantiateVariableFont(TTFont(ROOT/'app/fonts'/name),axes,inplace=False)
+# Straight text as outlines, for the social card, in the app's own fonts and
+# settings: headings Alegreya 600 (-0.01em), text Alegreya Sans 400 – 9% larger,
+# like its size-adjust in style.css. No kerning: fine at these sizes, checked by eye.
+def face(path,axes={}):
+ f=TTFont(path)
+ if 'fvar' in f:f=instantiateVariableFont(f,axes,inplace=False)
  return f.getGlyphSet(),f.getBestCmap(),f['head'].unitsPerEm
 def line(text,fnt,size,x,y,fill,tracking=0):
  gs,cm,em=fnt;scale=size/em;parts=[]
@@ -65,14 +68,14 @@ def line(text,fnt,size,x,y,fill,tracking=0):
   if pen.getCommands():parts.append(f'<path transform="translate({x:.2f} {y:.2f}) scale({scale:.6f} {-scale:.6f})" d="{pen.getCommands()}"/>')
   x+=g.width*scale+tracking*size
  return f'<g fill="{fill}">{"".join(parts)}</g>'
-TITLE=face('fraunces-latin-full-normal.woff2',{'wght':600,'SOFT':100,'WONK':0,'opsz':104})
-BODY=face('dm-sans-latin-wght-normal.woff2',{'wght':400})
+TITLE=face(ROOT/'app/fonts/alegreya-latin-wght-normal.woff2',{'wght':600})
+BODY=face(ROOT/'app/fonts/alegreya-sans-latin-400-normal.woff2')
 MUTED='#5c5850'
 # og:image, 1200×630: the round logo on the app's paper, the app's name beside it.
 og=svg(f'<rect width="1200" height="630" fill="{PAPER}"/><g transform="translate(155 85) scale(.575)">{ring}</g>'
- f'{line("Kung Fu",TITLE,104,685,230,INK,-.02)}{line("Fitness",TITLE,104,685,340,INK,-.02)}'
- f'{line("Hemmaträning från",BODY,34,687,420,MUTED)}{line("Järna Kung Fu & Kultur",BODY,34,687,466,MUTED)}',
- view='0 0 1200 630',label='Kung Fu Fitness – Järna Kung Fu & Kultur')
+ f'{line("Järna",TITLE,104,685,230,INK,-.01)}{line("Kung Fu",TITLE,104,685,340,INK,-.01)}'
+ f'{line("Hemmaträning från",BODY,37,687,420,MUTED)}{line("Järna Kung Fu & Kultur",BODY,37,687,466,MUTED)}',
+ view='0 0 1200 630',label='Järna Kung Fu – Järna Kung Fu & Kultur')
 mark=svg(f'<g fill="{INK}">{paths}</g>',view='36 16 440 480',label='Tiger')
 (HERE/'tiger.svg').write_text(mark)
 # Original head, generous safe padding; no name around the small icons.

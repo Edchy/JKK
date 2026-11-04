@@ -4,6 +4,7 @@
       "id": "wide-stance",
       "name": "Wide Stance",
       "subtitle": "Dynamisk stretch för ljumskarna",
+      "style": "kungfu",
       "animals": [
         "apa"
       ],
@@ -52,6 +53,7 @@
       "id": "hamstrings",
       "name": "Hamstrings",
       "subtitle": "Dynamisk stretch för baksida lår",
+      "style": "kungfu",
       "animals": [
         "apa"
       ],
@@ -70,6 +72,7 @@
       "id": "sidostretch",
       "name": "Side Stretch",
       "subtitle": "Dynamisk stretch för underkroppen",
+      "style": "kungfu",
       "animals": [
         "apa"
       ],
@@ -91,6 +94,7 @@
       "id": "swinging-front-kicks",
       "name": "Swinging Front Kicks",
       "subtitle": "Raka bensving framåt",
+      "style": "kungfu",
       "animals": [
         "apa"
       ],
@@ -117,6 +121,7 @@
       "id": "knacirklar",
       "name": "Knee Circles",
       "subtitle": "Rörlighet för höfterna",
+      "style": "kungfu",
       "animals": [
         "apa"
       ],
@@ -137,6 +142,7 @@
       "id": "bear-walk",
       "name": "Bear Walk",
       "subtitle": "Kontrollerad förflyttning på alla fyra",
+      "style": "kungfu",
       "animals": [
         "apa",
         "bjorn"
@@ -165,6 +171,7 @@
       "id": "mabu-med-sidoslag",
       "name": "Mabu with Side Strikes",
       "subtitle": "Svepande rörelse från sida till sida",
+      "style": "kungfu",
       "animals": [
         "bjorn",
         "tiger"
@@ -193,6 +200,7 @@
       "id": "kung-fu-pushups",
       "name": "Kung Fu Pushups",
       "subtitle": "Armhävningar med paus",
+      "style": "kungfu",
       "animals": [
         "bjorn"
       ],
@@ -218,6 +226,7 @@
       "id": "assisted-cossack",
       "name": "Assisted Cossack",
       "subtitle": "Dynamisk stretch",
+      "style": "kungfu",
       "animals": [
         "apa"
       ],
@@ -261,6 +270,7 @@
       "id": "axe-kicks",
       "name": "Axe Kicks",
       "subtitle": "Dynamisk stretch",
+      "style": "kungfu",
       "animals": [
         "apa",
         "tiger"
@@ -313,6 +323,7 @@
       "id": "get-ups",
       "name": "Get Ups",
       "subtitle": "Bål och rörlighet",
+      "style": "kungfu",
       "animals": [
         "apa",
         "bjorn"
@@ -370,6 +381,7 @@
       "id": "dynamic-squat",
       "name": "Dynamic Squat: Step to Mabu",
       "subtitle": "Steg till mabu med sidoslag",
+      "style": "kungfu",
       "animals": [
         "bjorn",
         "tiger"
@@ -436,6 +448,7 @@
       "id": "kick-through",
       "name": "Kick Through",
       "subtitle": "Bål och rörlighet",
+      "style": "kungfu",
       "animals": [
         "apa",
         "bjorn"
@@ -454,6 +467,7 @@
       "id": "mabu-staff-switch",
       "name": "Isometric Squat: Mabu & Staff Switch",
       "subtitle": "Statisk mabu med stavbyte",
+      "style": "kungfu",
       "animals": [
         "bjorn",
         "tiger"
@@ -473,6 +487,7 @@
       "id": "kickups-stretches",
       "name": "Kickups & Stretches",
       "subtitle": "Bål och rörlighet",
+      "style": "kungfu",
       "animals": [
         "apa",
         "bjorn"
@@ -561,6 +576,7 @@
       "id": "cobra-pushups",
       "name": "Cobra Pushups",
       "subtitle": "Styrka i överkroppen och bålkontroll",
+      "style": "kungfu",
       "animals": [
         "bjorn"
       ],
@@ -604,6 +620,7 @@
       "id": "tekken-combo",
       "name": "Tekken Combo",
       "subtitle": "Kombination av slag och sparkar",
+      "style": "kungfu",
       "animals": [
         "tiger"
       ],
@@ -655,6 +672,599 @@
       ],
       "text": [
         "Börja långsamt. Andas ut kort vid attackerna. Anpassa sparkhöjden och dra tillbaka slag och sparkar snabbt till gard position."
+      ]
+    },
+    {
+      "id": "standing-meditation",
+      "name": "Standing Meditation",
+      "subtitle": "Stående meditation",
+      "style": "taichi",
+      "tags": [
+        "meditation"
+      ],
+      "images": 1,
+      "focus": "Syfte: Att rensa tankarna, släppa stress och landa i nuet.",
+      "steps": [
+        {
+          "title": "Hitta tomhet - sväva i rymden",
+          "text": "Ställ dig bekvämt med fötterna axelbrett isär och knäna lätt böjda. Slut ögonen. Håll armar och händer avslappnat framför dig, som om de flyter av sig själva i vatten."
+        },
+        {
+          "text": "Ta ett djupt andetag. Slappna av i axlarna och ansiktet när du andas ut."
+        },
+        {
+          "text": "Föreställ dig att du är en sten som färdas genom rymden. Du har inget mål, ingen riktning och inga måsten. Du bara svävar tyngdlöst genom rymden. Andas långsamt, bekvämt och lugnt. Låt sinnet stillna och var i stunden."
+        },
+        {
+          "title": "När tankar dyker upp",
+          "text": "Om en tanke om dåtid, framtid eller måsten dyker upp behöver du inte kämpa emot den. Betrakta tanken utifrån och föreställ dig att du paketerar den:"
+        },
+        {
+          "text": "Ta ett foto av tanken. Placera en fotoram runt bilden så att den blir ett konkret, separat objekt."
+        },
+        {
+          "text": "Lägg fotot i ett kuvert."
+        },
+        {
+          "text": "Adressera kuvertet till framtiden. Välj när du vill återkomma till tanken: imorgon, om ett par dagar eller om flera veckor, beroende på hur angelägen den är. Just nu så är den inte angelägen alls."
+        },
+        {
+          "text": "Posta kuvertet. Se det färdas framåt i tiden och släpp taget."
+        }
+      ],
+      "text": [
+        "Återvänd till känslan av att vara en sten som svävar genom ett tyst och lugnt universum."
+      ]
+    },
+    {
+      "id": "opening-the-sky",
+      "name": "Opening the Sky",
+      "subtitle": "Grand plié",
+      "style": "taichi",
+      "tags": [
+        "opening",
+        "breathing"
+      ],
+      "images": 1,
+      "steps": [
+        {
+          "text": "Stå med fötterna brett isär."
+        },
+        {
+          "text": "Korsa händerna framför kroppen och sjunk ned så djupt som känns bekvämt. Andas ut."
+        },
+        {
+          "text": "Sträck benen långsamt samtidigt som du för armarna ut åt sidorna och upp mot himlen i en stor cirkel. Andas in djupt och jämnt under hela rörelsen."
+        },
+        {
+          "text": "Sträck händerna upp mot himlen."
+        },
+        {
+          "text": "Sjunk ned igen och för armarna nedåt i en cirkel. Andas ut jämnt under rörelsen."
+        }
+      ],
+      "text": [
+        "Låt rörelsen och andningen följa varandra utan att pressa."
+      ]
+    },
+    {
+      "id": "swings-to-balance",
+      "name": "Swings to Balance",
+      "subtitle": "Armsvingar till balans",
+      "style": "taichi",
+      "tags": [
+        "opening"
+      ],
+      "images": 2,
+      "video": "grdAcwJTV3I",
+      "steps": [
+        {
+          "title": "Armsvingar",
+          "text": "Stå med fötterna axelbrett isär. Höj armarna rakt upp och sträck dig mot himlen."
+        },
+        {
+          "text": "Böj benen djupt, utifrån dina förutsättningar, och svinga samtidigt armarna framåt och nedåt. Låt händerna komma ned mot marken när du är som djupast."
+        },
+        {
+          "text": "Sträck benen bestämt och låt armarna fortsätta svinga bakåt. Luta överkroppen framåt så att armarna kan fortsätta bakåt så långt som känns bekvämt. Låt huvudet följa ryggradens riktning och rikta blicken ned mot marken."
+        },
+        {
+          "text": "När armarna nått sitt bakre läge och benen är sträckta, vänder du svingen. Svinga armarna tillbaka framåt samtidigt som du böjer benen djupt igen."
+        },
+        {
+          "text": "Res dig och låt armarna fortsätta uppåt. Låt dem sedan cirkulera ytterligare ett helt varv bakåt och komma upp mot himlen igen."
+        },
+        {
+          "title": "Balans",
+          "text": "Fortsätt sträva uppåt och res dig på tå. Låt vikten vila på främre delen av fötterna, med kontakt genom stortårnas trampdynor."
+        },
+        {
+          "text": "Öppna armarna ut åt sidorna till ungefär axelhöjd. Aktivera bålen och flytta vikten till höger ben. Behåll höger häl lyft och lyft långsamt vänster ben ut åt sidan."
+        },
+        {
+          "text": "För tillbaka vänster fot och hitta balansen på båda fötternas främre del. Behåll hälarna lyfta."
+        },
+        {
+          "text": "Flytta vikten till vänster ben och lyft långsamt höger ben ut åt sidan. Behåll vänster häl lyft."
+        },
+        {
+          "text": "För tillbaka höger fot. Sänk armarna längs sidorna medan du fortfarande står på tå."
+        }
+      ],
+      "text": [
+        "Behåll hälarna lyfta genom hela balansdelen, även när du byter stödben och sänker armarna."
+      ]
+    },
+    {
+      "id": "deep-squat-flat-back",
+      "name": "Deep Squat to Flat Back",
+      "style": "taichi",
+      "tags": [
+        "opening"
+      ],
+      "images": 0,
+      "video": "4YBdM7EdV9w",
+      "text": [
+        "Följ genomgången i videon. Rör dig mjukt och kontrollerat, och anpassa rörelsen efter din nivå."
+      ]
+    },
+    {
+      "id": "wei-qi",
+      "name": "Wei Qi",
+      "subtitle": "Stående meditation",
+      "style": "taichi",
+      "tags": [
+        "chi"
+      ],
+      "images": 1,
+      "focus": "En visualiseringsövning med andning, ljus och en växande sfär.",
+      "steps": [
+        {
+          "title": "Hitta ett bekvämt stående",
+          "text": "Stå med fötterna ungefär höftbrett isär och ta ett kliv fram med ena foten, som i en mjuk kampställning. Behåll lite bredd mellan fötterna och låt båda fötterna ha kontakt med golvet. Böj båda knäna ungefär lika mycket. Håll överkroppen upprätt och låt armarna vara rundade framför kroppen, som om du håller en stor boll. Händerna är öppna och avslappnade, med handflatorna vända inåt mot varandra. Släpp spänningar i axlar och käke. Aktivera bålen lätt och lyft bäckenets framsida försiktigt uppåt. Låt bäckenet komma in under kroppen så att svanken minskar och ländryggen rundas lätt."
+        },
+        {
+          "title": "Samla uppmärksamheten",
+          "text": "Känn fötternas kontakt med golvet och låt tårna greppa marken lätt, utan att krampa. Blunda. Låt några andetag komma och gå i sin naturliga takt."
+        },
+        {
+          "title": "Föreställ dig den vita sfären",
+          "text": "Se dig själv utifrån i din inre bild, stående inuti en sfär - en rund boll som glöder av vitt ljus och omsluter hela kroppen. Låt bilden vara mjuk. Den behöver inte vara tydlig eller hållas fast."
+        },
+        {
+          "title": "På inandningen - låt glöden växa",
+          "text": "När du andas in föreställer du dig att det vita ljuset blir starkare och att sfären vidgas. Låt andetaget vara bekvämt, utan att dra in extra luft för att förstärka bilden."
+        },
+        {
+          "title": "På utandningen - låt sfären sjunka tillbaka",
+          "text": "När du andas ut blir ljuset mjukare och sfären minskar något. Den är fortfarande lite större än före inandningen. För varje helt andetag växer sfären alltså lite i taget: den vidgas på inandningen och sjunker tillbaka en aning på utandningen. Låt storleken följa det som känns naturligt. Kämpa inte, utan låt visualiseringen flöda av sig själv."
+        },
+        {
+          "title": "Låt färgerna komma och gå",
+          "text": "Om sfären skiftar färg, låt det ske. Du behöver varken styra färgerna eller ge dem en bestämd betydelse. Om bilden försvinner, vila en stund i känslan av fötterna och andningen."
+        },
+        {
+          "title": "Avsluta mjukt",
+          "text": "Efter några minuter låter du visualiseringen tona bort. Känn kroppen, underlaget och rummet omkring dig. Öppna ögonen långsamt och rör lite på händer och fötter."
+        }
+      ],
+      "text": [
+        "En enkel fras att följa: Jag andas in - glöden stärks och sfären växer. Jag andas ut - glöden mjuknar och sfären sjunker tillbaka lite.",
+        "Behåll lite uppmärksamhet i fötterna genom hela övningen. Om du blir yr eller ostadig, släpp visualiseringen, öppna ögonen och sätt dig vid behov."
+      ]
+    },
+    {
+      "id": "rising-sun",
+      "name": "Rising Sun",
+      "subtitle": "Solen går upp",
+      "style": "taichi",
+      "tags": [
+        "form"
+      ],
+      "images": 2,
+      "video": "LypdVStmJ4o",
+      "focus": "Början av Cheng Man-chings 37-form.",
+      "steps": [
+        {
+          "title": "Hitta grundställningen",
+          "text": "Stå med fötterna ihop och tårna lätt utåtvridna. Låt armarna hänga avslappnat längs sidorna."
+        },
+        {
+          "text": "Böj knäna och flytta vikten till ena benet så att den andra foten kan lyftas."
+        },
+        {
+          "text": "Lyft den avlastade foten och placera den en bit ut åt sidan, med tårna riktade rakt fram."
+        },
+        {
+          "text": "Flytta vikten till den fot du nyss placerade. Lyft och justera den andra foten så att båda fötterna står axelbrett isär och pekar rakt fram."
+        },
+        {
+          "text": "Fördela vikten jämnt mellan fötterna och sjunk ned i en bekväm knäböjning. Håll överkroppen upprätt och bäckenet lätt indraget under kroppen."
+        },
+        {
+          "title": "För armarna upp, in och ned",
+          "text": "Behåll knäböjningen och låt båda armarna långsamt flyta framåt och upp till ungefär axelhöjd. Håll axlarna avslappnade och låt handlederna följa rörelsen mjukt."
+        },
+        {
+          "text": "Böj armbågarna och låt dem sjunka medan händerna förs in mot kroppen. Behåll en mjuk rundning genom handleder och fingrar, utan att låta händerna hänga kraftigt nedåt."
+        },
+        {
+          "text": "För händerna långsamt ned framför kroppen med handflatorna vända mot golvet."
+        },
+        {
+          "text": "Låt armarna återvända till sidorna."
+        },
+        {
+          "text": "Sträck på benen och stå still en stund. Känn efter hur det känns i kroppen."
+        }
+      ],
+      "text": [
+        "Behåll samma knäböjning under punkt 6-9. Fötterna står kvar parallellt och pekar rakt fram."
+      ]
+    },
+    {
+      "id": "neck-mobility",
+      "name": "Neck Mobility",
+      "subtitle": "Stretch & Nerve Floss",
+      "style": "taichi",
+      "tags": [
+        "opening"
+      ],
+      "images": 1,
+      "video": "P81UjYqwpZ4",
+      "focus": "Syfte: Rörlighet för nacken.",
+      "steps": [
+        {
+          "bild": [
+            1
+          ],
+          "title": "Utgångsläge",
+          "text": "Stå bekvämt med mjuka knän. Sträck armarna åt sidorna och något bakåt. Sänk axlarna. Vrid underarmarna och böj handlederna så att fingrarna pekar rakt bakåt, med tummarna uppåt."
+        },
+        {
+          "bild": [
+            2
+          ],
+          "title": "Luta och andas",
+          "text": "Luta huvudet åt ena sidan och andas långsamt i cirka 10 andetag. Släpp ned armarna och vila innan du upprepar på andra sidan."
+        },
+        {
+          "bild": [
+            3,
+            4
+          ],
+          "title": "Vrid huvudet",
+          "text": "Lyft armarna och luta huvudet åt första sidan. Titta ned mot armhålan. Vrid sedan huvudet och titta snett upp åt motsatt håll. Växla lugnt och gör 10 repetitioner. Vila armarna och upprepa på andra sidan."
+        },
+        {
+          "bild": [
+            6,
+            7
+          ],
+          "title": "Nicka",
+          "text": "Luta huvudet åt första sidan igen. Behåll samma sidolutning medan du nickar mjukt framåt och bakåt 10 gånger. Vila armarna och upprepa på andra sidan."
+        },
+        {
+          "bild": [
+            8,
+            9
+          ],
+          "title": "Avsluta",
+          "text": "Centrera huvudet och gör lugna armcirklar framåt och bakåt. Låt armarna vila mellan sidbytena, som i bild 5."
+        }
+      ]
+    },
+    {
+      "id": "crane-wings-small",
+      "name": "Crane Wings - Small Frame",
+      "subtitle": "Tranan torkar sina vingar - liten rörelse",
+      "style": "taichi",
+      "tags": [
+        "chi"
+      ],
+      "images": 1,
+      "video": "3iXv5Yecz48",
+      "focus": "Syfte: Träna balans, kroppskontroll och fokus tillsammans med lugn andning.",
+      "steps": [
+        {
+          "bild": [
+            1
+          ],
+          "title": "Samla balans och struktur",
+          "text": "Stå på ett ben med det andra knät lyft. Håll händerna framför kroppen med armbågarna nedåt. Greppa lätt om marken med tårna. Gör kroppen stabil och beredd att ta emot en knuff, samtidigt som axlarna är avslappnade."
+        },
+        {
+          "bild": [
+            2,
+            3
+          ],
+          "title": "Kliv ut - andas in",
+          "text": "Kliv åt sidan med det lyfta benet. Låt händerna följa en halvcirkel ned mot marken. Andas in med ett jämnt, mjukt flöde under rörelsen."
+        },
+        {
+          "bild": [
+            4,
+            5
+          ],
+          "title": "För över vikten - andas ut",
+          "text": "Fortsätt cirkeln med händerna uppåt. För över vikten till benet du klev ut med och lyft det andra knät. Samla händerna framför kroppen igen. Andas ut jämnt under hela denna del av rörelsen."
+        }
+      ],
+      "text": [
+        "Upprepa växelvis åt höger och vänster. När rörelsen känns trygg, lägg till små kliv framåt och bakåt med samma armrörelse och andning."
+      ]
+    },
+    {
+      "id": "upper-body-opening",
+      "name": "Upper Body Opening",
+      "subtitle": "Stretch & Twist",
+      "style": "taichi",
+      "tags": [
+        "opening",
+        "breathing"
+      ],
+      "images": 2,
+      "video": "xQb0ieHRhE8",
+      "steps": [
+        {
+          "bild": [
+            1,
+            2
+          ],
+          "title": "Sträck framsidan",
+          "text": "Ligg på magen med händerna i golvet och lyft bröstkorgen. Sträck magen och kroppens framsida och vrid överkroppen lätt åt båda sidor. Lyft hakan försiktigt för att även sträcka halsens framsida."
+        },
+        {
+          "bild": [
+            3
+          ],
+          "title": "Förläng ryggen",
+          "text": "Sätt dig på knä och låt rumpan sjunka bakåt mot hälarna medan händerna vandrar framåt. Känn hur höfter och händer söker sig åt motsatta håll och ryggen förlängs."
+        },
+        {
+          "bild": [
+            4
+          ],
+          "title": "Runda ryggen",
+          "text": "Ställ dig på alla fyra och skjut upp ryggen som en katt. Vagga långsamt framåt och bakåt medan du behåller rundningen."
+        },
+        {
+          "bild": [
+            5
+          ],
+          "title": "Svanka mjukt",
+          "text": "Låt ryggen sjunka ned i en bekväm svank. Vicka försiktigt på rumpan från sida till sida."
+        },
+        {
+          "bild": [
+            6
+          ],
+          "title": "Rotera in under kroppen",
+          "text": "Placera ena handen i golvet mitt framför dig. Skapa en stabil bas med båda knäna och stödhanden. Trä den fria handen in under stödarmen och låt överkroppen följa med i en mjuk vridning."
+        },
+        {
+          "bild": [
+            7
+          ],
+          "title": "Öppna upp mot taket",
+          "text": "Vänd rörelsen, vrid bröstkorgen åt andra hållet och sträck den fria armen mot taket. Följ handen med blicken om det känns bekvämt."
+        },
+        {
+          "bild": [
+            7
+          ],
+          "title": "Andas och slappna av",
+          "text": "Vid ett behagligt ytterläge: andas in djupt och andas sedan ut långsamt. Slappna av och låt vridningen öka lite om kroppen tillåter, utan att pressa. Upprepa tre gånger."
+        },
+        {
+          "bild": [
+            6,
+            7
+          ],
+          "title": "Byt sida",
+          "text": "Upprepa rotationsdelen med den andra handen som stöd."
+        }
+      ]
+    },
+    {
+      "id": "taming-tiger-breath",
+      "name": "Taming Tiger Breath",
+      "subtitle": "Andning med rörelse och tydlig intention",
+      "style": "taichi",
+      "tags": [
+        "breathing"
+      ],
+      "images": 1,
+      "video": "JmJ6KU8L9ho",
+      "extraVideos": [
+        {
+          "id": "ZQLG09UwHv0",
+          "title": "Se video 2"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Grundrörelse",
+          "text": "Stå i en bred fightingställning med ena foten framför den andra. Börja riktad framåt med händerna ovanför huvudet (bild 1). Sjunk ned medan händerna följer varandra framåt och nedåt (bild 2). Vrid kroppen åt sidan när händerna fortsätter bakåt och uppåt i samma stora cirkel (bild 3-4). Återgå framåt när varvet avslutas (bild 5)."
+        },
+        {
+          "title": "1:1 - fokus och balans",
+          "text": "Andas in jämnt under ett helt varv. Gör nästa varv på en lika lång utandning. Upprepa 10 in- och utandningar på varje sida. Intention: Jag är här och nu, stadig och fokuserad."
+        },
+        {
+          "title": "2:1 - energi och beredskap",
+          "text": "Andas in långsamt under cirkelrörelsen. För sedan händerna kraftfullt nedåt, som om du kastar en boll i marken, och andas ut kort och tydligt. Inandningen tar ungefär dubbelt så lång tid som utandningen. Upprepa 10 gånger på varje sida. Intention: Jag samlar energi och gör mig redo att agera."
+        },
+        {
+          "title": "1:2 - lugn och återhämtning",
+          "text": "Återgå till den mjuka cirkelrörelsen. Andas in under ett varv och låt nästa varv, med utandning, ta dubbelt så lång tid. Intention: Jag släpper spänningar och kommer till ro."
+        }
+      ],
+      "text": [
+        "Behåll din intention och låt rörelsen följa andetaget. Andas rymligt utan att pressa. Pausa och andas normalt om du blir yr.",
+        "Kvoterna beskriver tiden för inandning respektive utandning. Fokus, beredskap och återhämtning är övningens intentioner."
+      ]
+    },
+    {
+      "id": "twisting-circles",
+      "name": "Twisting Circles",
+      "style": "taichi",
+      "tags": [
+        "application"
+      ],
+      "images": 2,
+      "video": "a_-lihbpIlg",
+      "focus": "Syfte: Träna samspelet mellan arm, överkropp och viktförskjutning för att skapa en stark, sammanhängande struktur.",
+      "steps": [
+        {
+          "bild": [
+            1
+          ],
+          "title": "Koppla ihop armen med kroppen",
+          "text": "Stå med fötterna brett isär och knäna mjukt böjda. Placera ena handen på höften och håll den andra framför kroppen med lätt böjd armbåge. Tänk att någon håller fast din handled. Koppla ihop armen med överkroppen och använd hela kroppens vikt, vridning och viktförskjutning för att ta dig loss. Låt kroppen föra armen genom cirkeln, med avslappnad axel."
+        },
+        {
+          "bild": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "title": "För armen genom cirkeln",
+          "text": "För handen nedåt, vidare framåt och uppåt i en sammanhängande cirkel. Låt överkroppen vridas och vikten förflyttas mellan benen."
+        },
+        {
+          "bild": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "title": "Cirkla åt andra hållet",
+          "text": "Vänd cirkelriktningen och låt kroppen fortsätta föra armen genom rörelsen. Behåll kopplingen mellan arm, överkropp och viktförskjutning."
+        }
+      ],
+      "text": [
+        "Byt arm: upprepa båda cirkelriktningarna med andra armen. Håll axlarna avslappnade och knäna mjuka.",
+        "Andas långsamt och djupt. Andas in under en hel cirkel och andas ut under nästa hela cirkel. Låt rörelsen följa andningen i ett jämnt, sammanhängande flöde."
+      ]
+    },
+    {
+      "id": "crane-wings-large",
+      "name": "Crane Wings - Large Frame",
+      "subtitle": "Tranan torkar sina vingar - stor rörelse",
+      "style": "taichi",
+      "tags": [
+        "chi",
+        "application"
+      ],
+      "images": 2,
+      "video": "SL2L46EEXUM",
+      "focus": "Syfte: Träna balans, struktur, koordination och andning.",
+      "steps": [
+        {
+          "bild": [
+            1
+          ],
+          "title": "Samla balans",
+          "text": "Stå på ett ben med det andra knät lyft. Öppna armarna åt sidorna med handflatorna utåt. Håll kroppen upprätt, axlarna avslappnade och stödbenets knä mjukt. Greppa marken med tårna lätt och håll en lätt spänning i mage och bål. Andas in djupt och långsamt."
+        },
+        {
+          "bild": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "title": "Kliv ut",
+          "text": "För det lyfta benet ut åt sidan. Låt armen på samma sida gå i en stor båge uppåt och vidare framför kroppen i riktning mot den andra armen. Böj stödbenet och sätt ned foten med kontroll."
+        },
+        {
+          "bild": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "title": "För över vikten - andas ut",
+          "text": "För gradvis över vikten till benet du klev ut med. Samla det avlastade benet, lyft knät och öppna armarna som stora vingar. Andas ut medan du reser dig till balans på ett ben."
+        },
+        {
+          "bild": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "text": "Upprepa på andra sidan."
+        }
+      ],
+      "text": [
+        "Andas in jämnt under halva rörelsen (1-6) och andas sedan jämnt ut under andra delen av sekvensen (6-9). Börja långsamt och öka sedan tempot gradvis."
+      ],
+      "variations": [
+        {
+          "label": "Tempo och intention",
+          "text": "Gör övningen långsamt och stilla eller snabbt och kraftfullt. För långsamt tempo fokusera på en stabil andning, hållning och struktur. I den snabba varianten föreställer du dig att foten sveper undan motståndarens fot samtidigt som armarna hjälper till att kasta motståndaren. Samordna svepet, armrörelsen och viktförskjutningen."
+        }
+      ]
+    },
+    {
+      "id": "block-and-counter",
+      "name": "Block and Counter",
+      "subtitle": "Tiger breathing",
+      "style": "taichi",
+      "tags": [
+        "breathing",
+        "application"
+      ],
+      "images": 2,
+      "video": "5yeghPwcqOw",
+      "focus": "Syfte: Andningsövning för olika intentioner. Fokus, energi samt lugn och återhämtning genom att samordna andning, rörelse och intention.",
+      "steps": [
+        {
+          "bild": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "title": "Blockera - andas in",
+          "text": "Andas in medan du blockerar först med vänster arm och sedan med höger. Låt överkroppens vridning och viktförskjutning följa armrörelserna."
+        },
+        {
+          "bild": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "title": "Kliv fram och kontra - andas ut",
+          "text": "Fortsätt blockeringen och kliv fram. Slå med vänster handflata på utandningen. Mellan bild 8 och 9 tar den bakre foten ett litet steg framåt. Handen som slår ut ska träffa sitt mål samtidigt som den bakre foten sätts ned (bild 10)."
+        }
+      ],
+      "text": [
+        "Upprepa hela sekvensen spegelvänt på andra sidan.",
+        "Intention är viktig, ställ in dig mentalt på vad de olika andningarna har för intentioner och låt rörelsen följa andetaget. Kvoterna beskriver tiden för inandning respektive utandning."
+      ],
+      "variations": [
+        {
+          "label": "1:1 - fokus och mental beredskap",
+          "text": "Lika lång inandning och utandning."
+        },
+        {
+          "label": "2:1 - fysisk beredskap",
+          "text": "Dubbelt så lång inandning som utandning (i praktiken en snabb och kraftig utandning)."
+        },
+        {
+          "label": "1:2 - avslappning och lugn",
+          "text": "Dubbelt så lång utandning som inandning (eller så långsam utandning man kan)."
+        }
       ]
     }
   ]

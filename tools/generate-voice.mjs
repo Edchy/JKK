@@ -21,7 +21,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { allLines, exerciseLines, cueLines, finished } from "../app/speech.js";
+import { allLines, exerciseLines, cueLines, finished, passExercises } from "../app/speech.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const app = join(root, "app");
@@ -95,13 +95,14 @@ if (!VOICE && !args.has("--dry-run")) {
 
 // ---- what to say ----
 const json = (f) => JSON.parse(readFileSync(join(app, "content", f), "utf8"));
-const { passes, coach } = json("index.json");
+const { passes, styles, coach } = json("index.json");
 const { exercises } = json("exercises.json");
+const passList = (pass) => passExercises(pass, styles, (id) => exercises.find((e) => e.id === id));
 const sample = args.has("--sample");
 // --sample: only what the session says for the first exercise of the first pass
 function sampleLines() {
   const pass = passes[0];
-  const list = pass.exercises.map((id) => exercises.find((e) => e.id === id)).filter(Boolean);
+  const list = passList(pass);
   const ex = list[0];
   const said = exerciseLines({ pass, coach, ex, i: 0, n: list.length, first: true });
   return [...new Set([...said.map((l) => l.text), ...cueLines(ex), ...finished(pass, coach)])];
@@ -112,7 +113,7 @@ const onlyId = process.argv.includes("--only") ? process.argv[process.argv.index
 function onlyLines(id) {
   const out = [];
   for (const pass of passes) {
-    const list = pass.exercises.map((x) => exercises.find((e) => e.id === x)).filter(Boolean);
+    const list = passList(pass);
     list.forEach((ex, i) => {
       if (ex.id !== id) return;
       out.push(...exerciseLines({ pass, coach, ex, i, n: list.length, first: i === 0 }).map((l) => l.text), ...cueLines(ex));
@@ -121,7 +122,7 @@ function onlyLines(id) {
   if (!out.length) { console.error(`No pass contains an exercise "${id}".`); process.exit(1); }
   return [...new Set(out)];
 }
-const lines = onlyId ? onlyLines(onlyId) : sample ? sampleLines() : allLines({ passes, exercises, coach });
+const lines = onlyId ? onlyLines(onlyId) : sample ? sampleLines() : allLines({ passes, styles, exercises, coach });
 
 const fileFor = (text) =>
   createHash("sha1").update(JSON.stringify([VOICE, MODEL, SETTINGS, text])).digest("hex").slice(0, 16) + ".mp3";
@@ -129,7 +130,7 @@ const fileFor = (text) =>
 mkdirSync(outDir, { recursive: true });
 const clips = Object.fromEntries(lines.map((t) => [t, fileFor(t)]));
 // keep clips from earlier runs that are still valid (so --sample doesn't forget them)
-const all = Object.fromEntries(allLines({ passes, exercises, coach }).map((t) => [t, fileFor(t)]));
+const all = Object.fromEntries(allLines({ passes, styles, exercises, coach }).map((t) => [t, fileFor(t)]));
 const missing = lines.filter((t) => !existsSync(join(outDir, clips[t])));
 const chars = missing.reduce((n, t) => n + t.length, 0);
 

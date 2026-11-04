@@ -235,7 +235,7 @@ Workflow: edit `agent/prompt.md` → copy the **whole file** into the dashboard 
 
 ## 7. Testing
 
-- **Without voice:** `http://localhost:4174/?textonly#/pass/pass-1` → choose Live-coach → Starta pass. The live session runs in text mode with a small text field (`.run-type`) for typing to the coach. Pause can't mute in text mode; that's handled.
+- **Without voice:** `http://localhost:4174/?textonly#/pass/apa-1` → choose Live-coach → Starta pass. The live session runs in text mode with a small text field (`.run-type`) for typing to the coach. Pause can't mute in text mode; that's handled.
 - **Agent only:** `http://localhost:4174/coach-test.html` has a pass picker, ◀ ▶ buttons, tool calls shown as "🔧" lines, and "Visa vad appen skickar" to show the `[Appen]` notes.
 - **Fallback:** make `/api/token` fail (stop `server.mjs`, or open the app via another server); the session should switch to recorded.
 - **Automated browser tests:** long conversations exceed a single tool call's time limit. Start the script without awaiting and poll a `window.__done` flag. Background tabs throttle timers and don't load media. Always unregister the service worker and clear caches first, or you test stale code.

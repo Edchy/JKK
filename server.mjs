@@ -53,7 +53,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".webmanifest": "application/manifest+json",
   ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon",
-  ".woff2": "font/woff2", ".mp3": "audio/mpeg", ".txt": "text/plain; charset=utf-8",
+  ".woff2": "font/woff2", ".mp3": "audio/mpeg", ".mp4": "video/mp4", ".txt": "text/plain; charset=utf-8",
 };
 
 async function file(req, res) {
@@ -63,7 +63,21 @@ async function file(req, res) {
   if (!full.startsWith(appDir + sep)) return send(res, 403, { error: "forbidden" }); // no ../ escapes
   try {
     const data = await readFile(full);
-    res.writeHead(200, { "Content-Type": TYPES[extname(full)] || "application/octet-stream", "Cache-Control": "no-cache" });
+    const type = TYPES[extname(full)] || "application/octet-stream";
+    // Safari only plays video from a server that can send a piece of the file
+    // ("Range: bytes=0-1"); Cloudflare does this for the published app
+    const range = req.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
+    if (range && (range[1] || range[2])) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, data.length - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(Number(range[2]), data.length - 1) : data.length - 1;
+      if (start > end) {
+        res.writeHead(416, { "Content-Range": `bytes */${data.length}` });
+        return res.end();
+      }
+      res.writeHead(206, { "Content-Type": type, "Content-Range": `bytes ${start}-${end}/${data.length}`, "Accept-Ranges": "bytes", "Cache-Control": "no-cache" });
+      return res.end(data.subarray(start, end + 1));
+    }
+    res.writeHead(200, { "Content-Type": type, "Accept-Ranges": "bytes", "Cache-Control": "no-cache" });
     res.end(data);
   } catch {
     res.writeHead(404, { "Content-Type": "text/plain" });

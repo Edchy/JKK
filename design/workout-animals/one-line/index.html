@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apa · Tiger · Björn</title>
+<style>
+:root { --bg: #f3efe6; --ink: #2a2926; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Georgia, serif; }
+main { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 32px; padding: 48px; }
+figure { margin: 0; width: min(26vw, 320px); }
+img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+figcaption { margin-top: 24px; text-align: center; font-size: 28px; }
+@media (max-width: 600px) { main { flex-direction: column; padding: 32px; } figure { width: min(72vw, 280px); } }
+</style>
+<main>
+<figure><img src="apa.png" alt="Apa i flytande linjeteckning"><figcaption>Apa</figcaption></figure>
+<figure><img src="tiger.png" alt="Tiger i flytande linjeteckning"><figcaption>Tiger</figcaption></figure>
+<figure><img src="bjorn.png" alt="Björn i flytande linjeteckning"><figcaption>Björn</figcaption></figure>
+</main>
+</html>

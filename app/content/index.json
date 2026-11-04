@@ -1,6 +1,6 @@
 {
   "school": "Järna Kung Fu & Kultur",
-  "program": "Kung Fu Fitness",
+  "program": "Järna Kung Fu",
   "members": {
     "text": "Appen är till för medlemmar i Järna Kung Fu & Kultur.",
     "link": {
@@ -11,61 +11,168 @@
   "principles": [
     {
       "title": "Träna lite och ofta",
+      "draft": "Claude har slagit ihop instruktörens meningar till färre punkter och skrivit punkternas rubriker – granska. Meningarna är instruktörens, ord för ord, utom: 'Anpassa rörelserna…' är delad, så att 'behåll kontrollen när du ökar tempot' bara visas för Kung Fu; '20-30 min' är borttaget (gäller inte alla pass som kommer). En punkt med \"style\" visas bara för den stilen.",
       "steps": [
-        "Välj din egen nivå och prioritera god teknik.",
-        "Träna inte till max - avsluta med känslan att du hade kunnat göra lite mer.",
-        "Vila när du behöver, även under en övningsminut.",
-        "Anpassa rörelserna efter dina förutsättningar.",
-        "Rörelserna ska inte göra ont."
+        {
+          "title": "Lite och ofta",
+          "text": "Träna gärna lite varje dag. Du behöver inte göra allt på samma gång - det går bra att sprida ut övningarna under dagen. Träna inte till max - avsluta med känslan att du hade kunnat göra lite mer."
+        },
+        {
+          "title": "Din egen nivå",
+          "text": "Välj din egen nivå och prioritera god teknik. Anpassa rörelserna efter dina förutsättningar. Rörelserna ska inte göra ont."
+        },
+        {
+          "title": "Pass och set",
+          "style": "kungfu",
+          "text": "Träna så många pass per vecka som du känner att kroppen orkar att återhämta sig från och som du känner att du behöver, börja med att göra 3 pass i veckan och utvärdera efter. Passen går att korta ned efter behov. Ta en kort paus mellan seten och vila längre när du behöver, och behåll kontrollen när du ökar tempot."
+        }
       ]
     },
     {
+      "title": "Apa, Tiger och Björn",
+      "style": "kungfu",
+      "draft": "Rubriken och första meningen är Claudes utkast – granska. 'Välj beroende på din energi eller intention' är instruktörens, utan passnamnen, så att texten håller när Apa 2 m.fl. kommer. Djuren och vad de tränar står under \"animals\".",
+      "lead": "Varje Kung Fu-pass hör till ett av tre djur. Välj beroende på din energi eller intention.",
+      "animals": true
+    },
+    {
       "title": "Hållning och stabilitet",
+      "draft": "Claude har slagit ihop fem punkter till tre – granska. Texten är instruktörens, ord för ord ('Tippa bäckenet lätt bakåt' är nu en mening i stället för en rubrik).",
       "steps": [
         {
           "title": "Lång och stabil hållning",
-          "text": "I upprätt stående: tänk huvudet ovanpå axlarna, axlarna ovanpå höften och höften ovanför fötternas stödyta."
-        },
-        {
-          "title": "Följ rörelsen",
-          "text": "När övningen kräver att du lutar eller roterar kroppen följer hållningen med rörelsen."
+          "text": "När du står upprätt: tänk huvudet ovanpå axlarna, axlarna ovanpå höften och höften ovanför fötternas stödyta. När övningen kräver att du lutar eller roterar kroppen följer hållningen med rörelsen."
         },
         {
           "title": "Aktivera bålen lätt",
-          "text": "Träna med avsikten att utveckla en hållning som stödjer hälsa och kroppskontroll. Aktivera bålen lätt för att stabilisera kroppen."
-        },
-        {
-          "title": "Tippa bäckenet lätt bakåt",
-          "text": "Tänk att du försiktigt lyfter bäckenets framsida och minskar svanken. Det ska kännas som en aktivering, inte som att du spänner dig maximalt."
+          "text": "Träna med avsikten att utveckla en hållning som stödjer hälsa och kroppskontroll. Aktivera bålen lätt för att stabilisera kroppen. Tippa bäckenet lätt bakåt: tänk att du försiktigt lyfter bäckenets framsida och minskar svanken. Det ska kännas som en lätt aktivering, inte som att du spänner dig maximalt."
         },
         {
           "title": "Greppa golvet med foten",
-          "text": "När fötterna är i marken, behåll kontakten genom hälen och trampdynan och låt tårna greppa golvet lätt, utan att krampa eller krumma dem hårt. Det hjälper dig att aktivera foten och skapa en stabil grund för knän och resten av kroppen."
+          "text": "När hela fötterna är i marken, behåll kontakten genom hälen och trampdynan. Låt tårna greppa golvet lätt, utan att krampa eller krumma dem hårt. Det hjälper dig att aktivera foten och skapa en stabil grund för knän och resten av kroppen."
         }
       ]
     }
   ],
+  "tips": {
+    "note": "Hem → Dagens tanke: en rad om dagen, i tur och ordning, samma för alla. Utan \"by\": instruktörens egna meningar ur Innan du börjar, ord för ord (visar en länk dit). Med \"by\": ett citat, och \"by\" står under det.",
+    "draft": "Citaten är Claudes egna översättningar – granska. Källor: Tao te ching kap. 64, 76, 33 och 78; Konfucius, Samtal 1:1; ordspråket bu pa man, zhi pa zhan; Bruce Lee: \"Be water, my friend\" (Longstreet 1971) och 10 000 sparkar (Bruce Lee-familjens arkiv, ingen originalkälla hittad); Shunryu Suzuki, Zen Mind, Beginner's Mind (1970).",
+    "lines": [
+      {
+        "text": "Även en resa på tusen mil börjar med ett första steg.",
+        "by": "Laozi, Tao te ching"
+      },
+      {
+        "text": "Träna gärna lite varje dag. Du behöver inte göra allt på samma gång - det går bra att sprida ut övningarna under dagen."
+      },
+      {
+        "text": "Var inte rädd för att gå långsamt. Var bara rädd för att stå still.",
+        "by": "Kinesiskt ordspråk"
+      },
+      {
+        "text": "Välj din egen nivå och prioritera god teknik."
+      },
+      {
+        "text": "Jag fruktar inte den som har övat 10 000 sparkar en gång, utan den som har övat en spark 10 000 gånger.",
+        "by": "Bruce Lee"
+      },
+      {
+        "text": "Låt tårna greppa golvet lätt, utan att krampa eller krumma dem hårt."
+      },
+      {
+        "text": "Det stela och hårda hör döden till. Det mjuka och följsamma hör livet till.",
+        "by": "Laozi, Tao te ching"
+      },
+      {
+        "text": "Träna inte till max - avsluta med känslan att du hade kunnat göra lite mer."
+      },
+      {
+        "text": "Den som känner andra är klok. Den som känner sig själv är klarsynt.",
+        "by": "Laozi, Tao te ching"
+      },
+      {
+        "text": "När du står upprätt: tänk huvudet ovanpå axlarna, axlarna ovanpå höften och höften ovanför fötternas stödyta."
+      },
+      {
+        "text": "Inget i världen är mjukare än vatten, men inget är bättre på att övervinna det hårda.",
+        "by": "Laozi, Tao te ching"
+      },
+      {
+        "text": "Var som vatten, min vän.",
+        "by": "Bruce Lee"
+      },
+      {
+        "text": "Aktivera bålen lätt för att stabilisera kroppen."
+      },
+      {
+        "text": "Att lära sig något och öva det i rätt tid – är inte det en glädje?",
+        "by": "Konfucius"
+      },
+      {
+        "text": "Rörelserna ska inte göra ont."
+      },
+      {
+        "text": "I nybörjarens sinne finns många möjligheter, i expertens bara få.",
+        "by": "Shunryu Suzuki, zenmästare"
+      }
+    ]
+  },
+  "week": {
+    "goal": 3,
+    "note": "Hem → Din vecka: antal pass i veckan att sikta på (instruktörens råd: börja med 3). Räknas bara i elevens telefon."
+  },
   "animals": [
     {
       "id": "apa",
       "name": "Apa",
-      "glyph": "猴",
       "theme": "Rörlighet",
-      "description": "Stretch och mobilitet för en smidig, rörlig kropp."
-    },
-    {
-      "id": "bjorn",
-      "name": "Björn",
-      "glyph": "熊",
-      "theme": "Styrka",
-      "description": "Styrka, stabilitet och en stark bål."
+      "description": "Smidighet, koordination och kroppskontroll"
     },
     {
       "id": "tiger",
       "name": "Tiger",
-      "glyph": "虎",
       "theme": "Färdighet",
-      "description": "Teknik: ställningar, slag, sparkar och stav."
+      "description": "Explosivitet, fotarbete och fighting"
+    },
+    {
+      "id": "bjorn",
+      "name": "Björn",
+      "theme": "Styrka",
+      "description": "Styrka och stabilitet"
+    }
+  ],
+  "news": [
+    {
+      "draft": "Utkast skrivet av Claude – granska. Visas på Hem tills eleven stänger det eller \"until\" har passerat. Ny nyhet: lägg den först med ett nytt id.",
+      "id": "tai-chi",
+      "title": "Nytt: Tai Chi",
+      "text": "Nu finns Tai Chi i appen: tre pass från kursen, med bilder och video. Tryck på Tai Chi under Träna.",
+      "until": "2026-12-31"
+    }
+  ],
+  "styles": [
+    {
+      "id": "kungfu",
+      "name": "Kung Fu",
+      "intro": [
+        "Välj djur beroende på din energi eller intention."
+      ],
+      "warmup": {
+        "title": "Uppvärmning",
+        "dose": "Gör cirka 50–60 små, mjuka gupp per ställning",
+        "how": [
+          "Börja försiktigt och håll rörelsen inom ett bekvämt rörelseomfång."
+        ],
+        "exercises": [
+          "wide-stance",
+          "hamstrings",
+          "sidostretch"
+        ]
+      }
+    },
+    {
+      "id": "taichi",
+      "name": "Tai Chi"
     }
   ],
   "tags": [
@@ -104,33 +211,76 @@
     {
       "id": "staff",
       "name": "Staff"
+    },
+    {
+      "id": "opening",
+      "name": "Opening"
+    },
+    {
+      "id": "breathing",
+      "name": "Breathing"
+    },
+    {
+      "id": "chi",
+      "name": "Chi"
+    },
+    {
+      "id": "application",
+      "name": "Application"
+    },
+    {
+      "id": "form",
+      "name": "Form"
+    },
+    {
+      "id": "meditation",
+      "name": "Meditation"
     }
   ],
   "passes": [
     {
-      "id": "pass-1",
-      "title": "Pass 1",
+      "id": "apa-1",
+      "emblem": "apa",
+      "title": "Apa 1",
+      "subtitle": "Smidighet, koordination och kroppskontroll",
+      "style": "kungfu",
       "exercises": [
-        "wide-stance",
-        "hamstrings",
-        "sidostretch",
-        "swinging-front-kicks",
-        "knacirklar",
-        "bear-walk",
-        "mabu-med-sidoslag",
-        "kung-fu-pushups"
+        {
+          "id": "swinging-front-kicks",
+          "dose": "3 set med 10 sparkar per sida",
+          "how": [
+            "Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "knacirklar",
+          "dose": "3 set med 10 cirklar åt varje håll",
+          "how": [
+            "Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "assisted-cossack",
+          "dose": "3 set med 10 utfall totalt: 5 per sida",
+          "how": [
+            "Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "get-ups",
+          "dose": "3 set à 60 sekunder",
+          "how": [
+            "Börja långsamt och kontrollerat i set 1. Öka takten i set 2. Gör set 3 så snabbt du kan med bibehållen kontroll. Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "kickups-stretches",
+          "dose": "Gör 5 repetitioner per position",
+          "how": [
+            "Träna båda sidor i de ensidiga positionerna."
+          ]
+        }
       ],
-      "coach": {
-        "welcome": [
-          "Hej, och välkommen.",
-          "Idag kör vi pass ett. Åtta övningar, och vi tar dem en i taget.",
-          "Ta det lugnt, och lyssna på kroppen. Det ska kännas bra, aldrig göra ont."
-        ],
-        "finish": [
-          "Där satt den.",
-          "Bra jobbat idag. Ta ett par djupa andetag, och ta med dig känslan resten av dagen."
-        ]
-      },
       "music": {
         "file": "music/doobie-sadeh-zen-184375.mp3",
         "delay": 8,
@@ -143,24 +293,138 @@
       }
     },
     {
-      "id": "pass-2",
-      "title": "Pass 2",
+      "id": "tiger-1",
+      "emblem": "tiger",
+      "title": "Tiger 1",
+      "subtitle": "Explosivitet, fotarbete och fighting",
+      "style": "kungfu",
       "exercises": [
-        "assisted-cossack",
-        "axe-kicks",
-        "get-ups",
-        "dynamic-squat",
-        "kick-through",
-        "mabu-staff-switch"
+        {
+          "id": "swinging-front-kicks",
+          "dose": "3 set med 10 sparkar per sida",
+          "how": [
+            "Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "axe-kicks",
+          "dose": "3 set med 10 sparkar per sida",
+          "how": [
+            "Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "dynamic-squat",
+          "dose": "3 set à 60 sekunder",
+          "how": [
+            "Börja långsamt och kontrollerat i set 1. Öka tempot och kraften i set 2. Gör set 3 så snabbt och kraftfullt du kan med bibehållen kontroll. Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "tekken-combo",
+          "dose": "3 set à 60 sekunder",
+          "how": [
+            "Börja långsamt och kontrollerat i set 1. Öka tempot och kraften i set 2. Gör set 3 så snabbt och kraftfullt du kan med bibehållen kontroll. Alternera sida efter varje komplett attackserie. Ta en kort paus mellan seten."
+          ]
+        }
+      ],
+      "music": {
+        "file": "music/doobie-sadeh-zen-184375.mp3",
+        "delay": 8,
+        "credit": {
+          "by": "Doobie Sadeh",
+          "byUrl": "https://pixabay.com/users/redproductions-970568/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=184375",
+          "from": "Pixabay",
+          "fromUrl": "https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=184375"
+        }
+      }
+    },
+    {
+      "id": "bjorn-1",
+      "emblem": "bjorn",
+      "title": "Björn 1",
+      "subtitle": "Styrka och stabilitet",
+      "style": "kungfu",
+      "exercises": [
+        {
+          "id": "kung-fu-pushups",
+          "dose": "3 set med cirka 70–80 % av det maximala antal repetitioner du klarar med god teknik",
+          "how": [
+            "Om du klarar 10 repetitioner gör du ungefär 7–8 per set.",
+            "I set 3 trycker du upp med maximal kraft, samtidigt som du behåller kontrollen och sänker kroppen kontrollerat. Ta en kort paus mellan seten.",
+            "Enklare variant: Gör övningen på knä om du inte kan utföra den från plankposition."
+          ]
+        },
+        {
+          "id": "bear-walk",
+          "dose": "3 set à 60 sekunder",
+          "how": [
+            "Börja långsamt och kontrollerat i set 1. Öka tempot i set 2. Gör set 3 så snabbt och kraftfullt du kan med bibehållen kontroll. Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "mabu-med-sidoslag",
+          "dose": "3 set à 30-60 sekunder",
+          "how": [
+            "Börja långsamt och kontrollerat i set 1. Öka tempot och kraften i set 2. Gör set 3 så snabbt och kraftfullt du kan med bibehållen kontroll. Ta en kort paus mellan seten. Välj längd på set efter din förmåga, börja med kortare tid och förläng tiden allt eftersom."
+          ]
+        },
+        {
+          "id": "cobra-pushups",
+          "dose": "3 set med cirka 70–80 % av det maximala antal repetitioner du klarar med god teknik",
+          "how": [
+            "Om du klarar 10 repetitioner gör du ungefär 7–8 per set.",
+            "I set 3 trycker du upp med maximal kraft, samtidigt som du behåller kontrollen genom rörelsen. Ta en kort paus mellan seten.",
+            "Enklare variant: Gör övningen med knäna i golvet om du inte kan utföra den från utgångsläget i bild 1."
+          ]
+        }
+      ],
+      "music": {
+        "file": "music/doobie-sadeh-zen-184375.mp3",
+        "delay": 8,
+        "credit": {
+          "by": "Doobie Sadeh",
+          "byUrl": "https://pixabay.com/users/redproductions-970568/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=184375",
+          "from": "Pixabay",
+          "fromUrl": "https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=184375"
+        }
+      }
+    },
+    {
+      "id": "taichi-1",
+      "emblem": "trana",
+      "title": "Pass 1",
+      "style": "taichi",
+      "exercises": [
+        "standing-meditation",
+        "opening-the-sky",
+        "swings-to-balance",
+        "deep-squat-flat-back",
+        "wei-qi",
+        "rising-sun"
       ]
     },
     {
-      "id": "pass-3",
-      "title": "Pass 3",
+      "id": "taichi-2",
+      "emblem": "koi",
+      "title": "Pass 2",
+      "style": "taichi",
       "exercises": [
-        "kickups-stretches",
-        "cobra-pushups",
-        "tekken-combo"
+        "neck-mobility",
+        "crane-wings-small",
+        "upper-body-opening",
+        "taming-tiger-breath"
+      ]
+    },
+    {
+      "id": "taichi-3",
+      "emblem": "skoldpadda",
+      "title": "Pass 3",
+      "style": "taichi",
+      "exercises": [
+        "twisting-circles",
+        "crane-wings-large",
+        "block-and-counter"
       ]
     }
   ],
@@ -193,7 +457,7 @@
     "sections": [
       {
         "title": "Kort sagt",
-        "text": "Appen har inga konton, ingen spårning och inga kakor. Det enda appen sparar är dina val i inställningarna – och det ligger bara i din telefon. Appen ligger hos Cloudflare, som (som alla webbhotell) ser din IP-adress när appen laddas."
+        "text": "Appen har inga konton, ingen spårning och inga kakor. Det enda appen sparar är dina val i inställningarna och vilka pass du har gjort – och det ligger bara i din telefon. Appen ligger hos Cloudflare, som (som alla webbhotell) ser din IP-adress när appen laddas."
       },
       {
         "title": "Live-coachen",
@@ -218,11 +482,22 @@
     "link": "Integritet"
   },
   "install": {
-    "draft": "Utkast skrivet av Claude – granska. {share}, {dots}, {dots-v}, {add}, {phone} visar ikonen på den platsen. Varje steg kan få en skärmdump: lägg bilden i app/img/install/ och skriv \"img\": \"install/namn.webp\" på steget.",
+    "draft": "Utkast skrivet av Claude – granska. {share}, {dots}, {dots-v}, {add}, {phone} visar ikonen på den platsen. Varje steg kan få en skärmdump: lägg bilden i app/img/install/ och skriv \"img\": \"install/namn.webp\" på steget. \"video\": filmen ovanför stegen, per telefon (bara iPhone än så länge). \"inApp\": visas överst när sidan är öppnad inne i Messenger, Instagram m.fl.",
     "title": "Installera appen",
     "lead": "Spara appen på hemskärmen så öppnas den som en vanlig app – i helskärm, och övningarna fungerar utan internet.",
     "installed": "Du använder redan appen från hemskärmen. Snyggt.",
     "now": "Installera nu",
+    "inApp": {
+      "ios": "Du har öppnat sidan inne i en annan app, till exempel Messenger eller Instagram. Därifrån går det inte att spara den. Öppna den i **Safari** först: tryck på **⋯** (eller kompassen) och välj att öppna i Safari.",
+      "android": "Du har öppnat sidan inne i en annan app, till exempel Messenger eller Instagram. Därifrån går det inte att installera den. Öppna den i **Chrome** först: tryck på menyn {dots-v} och välj att öppna i Chrome eller webbläsaren."
+    },
+    "video": {
+      "ios": {
+        "file": "install/iphone.mp4",
+        "poster": "install/iphone.webp",
+        "label": "Film: så sparar du appen på hemskärmen på en iPhone"
+      }
+    },
     "ios": [
       {
         "text": "Öppna sidan i **Safari**."
@@ -268,7 +543,7 @@
     "title": "Fel eller förslag?",
     "sub": "Mejla {email}",
     "email": "support@thinksmall.studio",
-    "subject": "Kung Fu Fitness: fel eller förslag",
+    "subject": "Järna Kung Fu-appen: fel eller förslag",
     "body": "Vad hände, eller vad vill du ändra?\n\n\nTelefon och webbläsare:\n"
   }
 }

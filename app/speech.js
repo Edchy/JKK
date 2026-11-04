@@ -19,9 +19,26 @@ export const spoken = (t) =>
 
 const pick = (arr, i) => (arr?.length ? arr[i % arr.length] : null);
 
+// A pass's exercises in order (index.json → passes[].exercises): its style's shared
+// warm-up first (styles[].warmup), then its own. An entry is an exercise id, or
+// { id, dose, how } when the pass sets its own amount ("3 set à 60 sekunder") and
+// advice ("Ta en kort paus mellan seten.") – they replace the exercise's own dose.
+// Shared by the app, the live coach and the recorder, so all three see the same pass.
+export function passExercises(pass, styles, find) {
+  const w = styles?.find((s) => s.id === pass.style)?.warmup;
+  const warmup = (w?.exercises || []).map((id) => ({ id, dose: w.dose, how: w.how, warmup: true }));
+  const own = pass.exercises.map((e) => (typeof e === "string" ? { id: e } : e));
+  return [...warmup, ...own].flatMap(({ id, ...set }) => {
+    const ex = find(id);
+    if (!ex) return [];
+    for (const k of Object.keys(set)) if (set[k] === undefined) delete set[k];
+    return [{ ...ex, ...set }];
+  });
+}
+
 // ---- fallback: read the steps ----
 const stepsAsLines = (ex) =>
-  (ex.steps?.length ? ex.steps.map((s) => `${s.title}. ${s.text}`) : ex.text || []).map(spoken);
+  (ex.steps?.length ? ex.steps.map((s) => (s.title ? `${s.title}. ${s.text}` : s.text)) : ex.text || []).map(spoken);
 const titleLine = (ex) => spoken([`${ex.name}.`, ex.dose && `${ex.dose}.`].filter(Boolean).join(" "));
 
 // ---- session framing (index.json → "coach") ----
@@ -57,11 +74,11 @@ export function exerciseLines({ pass, coach, ex, i, n, first }) {
 export const cueLines = (ex) => (ex.coach?.cues || []).map(spoken);
 
 // Every distinct line the app can say, given the content. For the recorder.
-export function allLines({ passes, exercises, coach }) {
+export function allLines({ passes, styles, exercises, coach }) {
   const set = new Set();
   const add = (t) => t && set.add(spoken(t));
   for (const pass of passes) {
-    const list = pass.exercises.map((id) => exercises.find((e) => e.id === id)).filter(Boolean);
+    const list = passExercises(pass, styles, (id) => exercises.find((e) => e.id === id));
     const n = list.length;
     list.forEach((ex, i) =>
       exerciseLines({ pass, coach, ex, i, n, first: i === 0 }).forEach((l) => add(l.text))
