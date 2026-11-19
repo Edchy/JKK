@@ -675,6 +675,61 @@
       ]
     },
     {
+      "id": "squat-to-gong-bu",
+      "name": "Squat to Gong Bu",
+      "subtitle": "Styrka och explosivitet",
+      "style": "kungfu",
+      "animals": [
+        "bjorn",
+        "tiger"
+      ],
+      "tags": [
+        "strength",
+        "stance"
+      ],
+      "images": 0,
+      "video": "Az_c0c7_2Gk",
+      "text": [
+        "Följ genomgången i videon. Gå bara så djupt att du kan hålla ryggen rak, och låt knäna följa tårnas riktning."
+      ]
+    },
+    {
+      "id": "kick-through-plus",
+      "name": "Kick Through +",
+      "subtitle": "Bål och rörlighet, med svårare variant",
+      "style": "kungfu",
+      "animals": [
+        "apa",
+        "bjorn"
+      ],
+      "tags": [
+        "mobility",
+        "core"
+      ],
+      "images": 0,
+      "video": "Db-sk43L8HM",
+      "text": [
+        "Följ genomgången i videon. Börja med grundversionen och gå vidare till den svårare varianten (+) när du gör rörelsen mjukt och kontrollerat."
+      ]
+    },
+    {
+      "id": "squat-to-one-leg",
+      "name": "Squat to One Leg",
+      "subtitle": "Styrka och stabilitet",
+      "style": "kungfu",
+      "animals": [
+        "bjorn"
+      ],
+      "tags": [
+        "strength"
+      ],
+      "images": 0,
+      "video": "O_3dB41yMS8",
+      "text": [
+        "Följ genomgången i videon. Res dig lugnt och hitta balansen på ett ben innan du går ned igen."
+      ]
+    },
+    {
       "id": "standing-meditation",
       "name": "Standing Meditation",
       "subtitle": "Stående meditation",

@@ -2,7 +2,7 @@
 // content and images. Afterwards serves from cache and refreshes in the
 // background, so new exercises show up on the next visit.
 // Bump VERSION when app.js / style.css / index.html change.
-const VERSION = "v128";
+const VERSION = "v129";
 const CACHE = `jkk-${VERSION}`;
 // Students have no sound in the first release (VOICE_OPEN / MUSIC_OPEN in app.js), so
 // the ~3 MB of voice clips and music isn't downloaded up front. The test phone still
