@@ -523,6 +523,7 @@ function passView(p) {
       <div class="eyebrow">${esc([styles.get(p.style)?.name, "Färdigt pass"].filter(Boolean).join(" · "))}</div>
       <h1 class="page-title pass-title">${passEmblem(p)}${esc(p.title)}</h1>
       <p class="lead">${esc([p.subtitle, `${list.length} övningar. Gör dem i ordning.`].filter(Boolean).join(". "))}</p>
+      ${(p.intro || []).map((t) => `<p class="lead">${esc(t)}</p>`).join("")}
       <button class="btn start-btn" data-start="${p.id}">${ic("play")}Starta pass</button>
       ${voiceChoice(passMusic(p))}
     </div>

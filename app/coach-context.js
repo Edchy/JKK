@@ -9,7 +9,9 @@ const numbered = (items) => items.map((t, k) => `${k + 1}. ${t}`).join("\n");
 
 // Once, when the session starts: the whole pass at a glance.
 export function passContext(pass, list) {
-  return `[Appen] Eleven har startat ${pass.title}, ${list.length} övningar:\n${numbered(list.map((e) => e.name))}`;
+  // the pass's own advice (Kettlebell Flow: keep it light, brace, breathe) applies to every exercise
+  const intro = pass.intro?.length ? `\nOm passet: ${pass.intro.join(" ")}` : "";
+  return `[Appen] Eleven har startat ${pass.title}, ${list.length} övningar:\n${numbered(list.map((e) => e.name))}${intro}`;
 }
 
 // Every time the exercise changes: everything the coach needs to guide it.

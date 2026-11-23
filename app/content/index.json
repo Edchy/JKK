@@ -144,6 +144,13 @@
   "news": [
     {
       "draft": "Utkast skrivet av Claude – granska. Visas på Hem tills eleven stänger det eller \"until\" har passerat. Ny nyhet: lägg den först med ett nytt id.",
+      "id": "kettlebell-flow",
+      "title": "Nytt: Kettlebell Flow",
+      "text": "Ett nytt pass med kettlebell: sex lyft för styrka i hela kroppen, lätt nog att göra varje dag. Du hittar det bland Kung Fu-passen.",
+      "until": "2027-01-31"
+    },
+    {
+      "draft": "Utkast skrivet av Claude – granska. Visas på Hem tills eleven stänger det eller \"until\" har passerat. Ny nyhet: lägg den först med ett nytt id.",
       "id": "tai-chi",
       "title": "Nytt: Tai Chi",
       "text": "Nu finns Tai Chi i appen: tre pass från kursen, med bilder och video. Tryck på Tai Chi under Träna.",
@@ -211,6 +218,10 @@
     {
       "id": "staff",
       "name": "Staff"
+    },
+    {
+      "id": "kettlebell",
+      "name": "Kettlebell"
     },
     {
       "id": "opening",
@@ -425,6 +436,58 @@
         "twisting-circles",
         "crane-wings-large",
         "block-and-counter"
+      ]
+    },
+    {
+      "id": "kettlebell-flow",
+      "title": "Kettlebell Flow",
+      "subtitle": "Lätt styrka för varje dag",
+      "draft": "Utkast skrivet av Claude från instruktörens YouTube-länkar – granska. Intro och subtitle är formulerade av Claude efter ägarens beskrivning.",
+      "style": "kungfu",
+      "intro": [
+        "Håll passet lätt, så att du kan göra det varje dag. Tumregel: när du har gjort passet ska du kunna göra det en gång till direkt efter. Kan du inte det har du kört för tungt. Välj en lättare kettlebell.",
+        "Tekniken kommer först. Varje repetition ska se likadan ut, så sluta hellre ett set i förtid än att slarva.",
+        "Börja varje lyft i fötterna: greppa golvet med tårna och låt stortån, lilltån och hälen bära lika mycket. Träna gärna barfota eller i tunna skor.",
+        "Spänn upp kroppen innan du lyfter, nedifrån och upp: lår, rumpa, mage (som inför ett slag mot magen) och ryggmusklerna, med axlarna nere bort från öronen. Ju lättare vikt, desto mindre spänning behövs.",
+        "Andas in genom näsan innan lyftet och andas ut under ansträngningen. Håll ryggen lång och rak i alla lyft, och ställ ner klockan lika kontrollerat som du tog upp den."
+      ],
+      "exercises": [
+        {
+          "id": "kettlebell-goblet-squat",
+          "dose": "1 set med 10 repetitioner"
+        },
+        {
+          "id": "kettlebell-press",
+          "dose": "3 set med 5 per arm",
+          "how": [
+            "Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "single-leg-deadlift",
+          "dose": "3 set med 5 per ben",
+          "how": [
+            "Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "kettlebell-swing",
+          "dose": "3 set med 5 svingar",
+          "how": [
+            "Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "kettlebell-row",
+          "dose": "3 set med 5 per arm",
+          "how": [
+            "Ta en kort paus mellan seten."
+          ]
+        },
+        {
+          "id": "suitcase-carry",
+          "dose": "1 minut per sida"
+        }
       ]
     }
   ],
