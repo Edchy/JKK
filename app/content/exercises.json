@@ -730,6 +730,34 @@
       ]
     },
     {
+      "id": "tiger-form",
+      "draft": "Utkast skrivet av Claude från instruktörens YouTube-länkar – granska. Subtitle, videotitlarna och texten är Claudes formuleringar.",
+      "name": "Tiger Form",
+      "subtitle": "Tigerformen",
+      "style": "kungfu",
+      "animals": [
+        "tiger"
+      ],
+      "tags": [
+        "form"
+      ],
+      "images": 0,
+      "video": "zn0lmIOLFso",
+      "extraVideos": [
+        {
+          "id": "f-V7lcz-SO4",
+          "title": "Öppning"
+        },
+        {
+          "id": "EYwtR3g9DmM",
+          "title": "Steg 1 – Tigerslag"
+        }
+      ],
+      "text": [
+        "Följ formen i videorna. Lär dig ett avsnitt i taget – Öppning, sedan Steg 1 – och se hela formen när du vill få ihop delarna."
+      ]
+    },
+    {
       "id": "standing-meditation",
       "name": "Standing Meditation",
       "subtitle": "Stående meditation",
